@@ -115,7 +115,7 @@ The current Marlin dev team consists of:
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware
 
 ## Licensing information
-
+```
 /**
  * Multi-axis-Marlin firmware
  * Copyright (c) 2020 DerAndere and other Multi-axis-Marlin 
@@ -141,4 +141,4 @@ The current Marlin dev team consists of:
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
- 
+ ```
