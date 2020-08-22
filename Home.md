@@ -80,20 +80,20 @@ Axis codes for additional axes:
 This defines the axis code that is used in G-code commands to 
 reference a specific axis. 
 
-   * "I" for generic 4th axis
-   * "J" for generic 5th axis
-   * "K" for generic 6th axis
-   * "A" for rotational axis parallel to X
-   * "B" for rotational axis parallel to Y
-   * "C" for rotational axis parallel to Z
-   * "U" for secondary linear axis parallel to X
-   * "V" for secondary linear axis parallel to Y
-   * "W" for secondary linear axis parallel to Z
+   * 'I' for generic 4th axis
+   * 'J' for generic 5th axis
+   * 'K' for generic 6th axis
+   * 'A' for rotational axis parallel to X
+   * 'B' for rotational axis parallel to Y
+   * 'C' for rotational axis parallel to Z
+   * 'U' for secondary linear axis parallel to X
+   * 'V' for secondary linear axis parallel to Y
+   * 'W' for secondary linear axis parallel to Z
 
 Regardless of the settings, firmware-internal axis names are
 I (AXIS4), J (AXIS5), K (AXIS6).
 
-Allowed values: ["I", "J", "K", "A", "B", "C", "U", "V", "W"] 
+Allowed values: ['I', 'J', 'K', 'A', 'B', 'C', 'U', 'V', 'W'] 
 
 ## Building Multi-axis Marlin firmware
 
