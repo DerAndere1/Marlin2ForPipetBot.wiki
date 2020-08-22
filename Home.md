@@ -48,7 +48,20 @@ to:
 
 Important options are:
 
+### `ASYNC_SECONDARY_AXES`
+
+Define `ASYNC_SECONDARY_AXES` for a CNC machine with NON_E_AXES > 3 where primary axes XYZ are
+coordinated. Optional additional axes I(, J(, K)) are uncoordinated
+(asynchronous). Leave disabled (commented out) for coordinated movement of all axes.
+
+### `FOAMCUTTER_XYUV`
+
+Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
+of the two wire ends are controlled by parallel axes Y, V.
+
 ### `NON_E_AXES`
+
+`NON_E_AXES`: 
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `NON_E_AXES` > `3` requires definition of
 `[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
@@ -76,10 +89,11 @@ reference a specific axis.
    * "U" for secondary linear axis parallel to X
    * "V" for secondary linear axis parallel to Y
    * "W" for secondary linear axis parallel to Z
-   * Regardless of the settings, firmware-internal axis names are
-   * I (AXIS4), J (AXIS5), K (AXIS6).
 
-Allowed values: :["I", "J", "K", "A", "B", "C", "U", "V", "W"] 
+Regardless of the settings, firmware-internal axis names are
+I (AXIS4), J (AXIS5), K (AXIS6).
+
+Allowed values: ["I", "J", "K", "A", "B", "C", "U", "V", "W"] 
 
 ## Building Multi-axis Marlin firmware
 
