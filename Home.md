@@ -18,12 +18,12 @@ __Not for production use. Use with caution!__
 
 Multi-axis-Marlin supports up to six non-extruder axes (NON_E_AXES) plus 
 extruders (XYZIJKE or XYZUVWE or XYZABCE). 
-Currently, only a subset of the Marlin G-code dialect is supported:
+At the time of this writing only a subset of the Marlin G-code dialect is supported:
 
 - G1, G28, G90, G91, G92 (partially) 
-- M17, M18, M43, M85, M92, M111, M114 (partially), M206 (partially), M502, M503
+- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M502, M503
 
-Axis names are:
+Default axis names are:
 
 | NON_E_AXES | Default axis codes |
 |------------|--------------------|
@@ -32,10 +32,54 @@ Axis names are:
 |           5|X, Y, Z, I, J, E    |
 |           6|X, Y, Z, I, J, K, E |
 
-Example syntax for movement (G-code G1) with NON_E_AXES 6: 
+Example syntax for movement (G-code G1) for a configuration with `define NON_E_AXES 6`: 
 ```
 G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Ii.iiii] [Jj.jjjj] [Kk.kkkk] [Ee.eeee] [Ff.ffff]
 ```
+
+## Configuration
+
+Configuration is done by editing the file Marlin/Configuration.h. E.g. change
+`define NON_E_AXES 3`
+
+to: 
+
+`define NON_E_AXES 4`
+
+Important options are:
+
+### `NON_E_AXES`
+The number of axes that are not used for extruders (axes that
+benefit from endstops and homing). `NON_E_AXES` > `3` requires definition of
+`[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
+`[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG` and definition of the
+respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
+`DEFAULT_MAX_ACCELERATION`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES` and
+`MANUAL_FEEDRATE`.
+
+Allowed values: [3, 4, 5, 6]
+
+
+### `AXIS4_NAME`
+
+`AXIS4_NAME`, `AXIS5_NAME`, `AXIS6_NAME`:
+Axis codes for additional axes:
+This defines the axis code that is used in G-code commands to 
+reference a specific axis. 
+
+   * "I" for generic 4th axis
+   * "J" for generic 5th axis
+   * "K" for generic 6th axis
+   * "A" for rotational axis parallel to X
+   * "B" for rotational axis parallel to Y
+   * "C" for rotational axis parallel to Z
+   * "U" for secondary linear axis parallel to X
+   * "V" for secondary linear axis parallel to Y
+   * "W" for secondary linear axis parallel to Z
+   * Regardless of the settings, firmware-internal axis names are
+   * I (AXIS4), J (AXIS5), K (AXIS6).
+
+Allowed values: :["I", "J", "K", "A", "B", "C", "U", "V", "W"] 
 
 ## Building Multi-axis Marlin firmware
 
