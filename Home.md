@@ -14,7 +14,7 @@ Volunteers are standing by!
 
 __Not for production use. Use with caution!__
 
-[6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev15) is based on MarlinFirmware/Marlin after the release of version 2.0.6 version (bugfix-2.0.x from 2020-08-19 https://github.com/DerAndere1/Marlin/commit/d3c51614760b87d4844b77f2459195ffc2cd9a62 or later)
+[6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev15) is based on MarlinFirmware/Marlin after the release of version 2.0.6 (bugfix-2.0.x from 2020-08-19, https://github.com/DerAndere1/Marlin/commit/d3c51614760b87d4844b77f2459195ffc2cd9a62 or later)
 
 Multi-axis-Marlin supports up to six non-extruder axes (NON_E_AXES) plus 
 extruders (XYZIJKE or XYZUVWE or XYZABCE). 
