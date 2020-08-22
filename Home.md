@@ -7,7 +7,7 @@ Copyright 2018 - 2020 DerAndere
 Multi-axis-Marlin firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 Supports up to six (6) non-extruder axes plus tools (extruders / laser / mill / hobby servos). 
   
-Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues can be reported to [DerAndere1](https://github.com/DerAndere1/Marlin/issues). If you want to add support with more hardware or optimize compatibility with other software features, you are welcome to (re)base your changes onto the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev15) and create pull requests.  
+Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues can be reported to DerAndere1 [here](https://github.com/DerAndere1/Marlin/issues). If you want to add support with more hardware or optimize compatibility with other software features, you are welcome to (re)base your changes onto the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev15) and create pull requests.  
 Please test this firmware and let us know if it misbehaves in any way. 
 
 Volunteers are standing by!
