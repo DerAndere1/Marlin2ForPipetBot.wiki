@@ -118,7 +118,7 @@ The current Marlin dev team consists of:
 ```
 /**
  * Multi-axis-Marlin firmware
- * Copyright (c) 2020 DerAndere and other Multi-axis-Marlin 
+ * Copyright 2020 DerAndere and other Multi-axis-Marlin authors
  *
  * Based on:
  * Marlin 3D Printer Firmware
