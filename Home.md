@@ -99,9 +99,7 @@ Allowed values: ['I', 'J', 'K', 'A', 'B', 'C', 'U', 'V', 'W']
 
 To build Multi-axis Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
 
-The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development:
-
-- [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. It features the best 6axis support available and is intended to be frequently rebased on the latest [MarlinFirmware/Marlin bugfix-2.0.x. Currently it is based on bugfix-2.0.x from 2020-08-22, https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3 or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeted at the 6axis_dev branch are very welcome.  
+The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development: 
 
 - [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. It features the best 6axis support available and is intended to be frequently rebased on the latest [MarlinFirmware/Marlin bugfix-2.0.x. Currently it is based on bugfix-2.0.x from 2020-08-22, https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3 or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeted at the 6axis_dev branch are very welcome.  
 
