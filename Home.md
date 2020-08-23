@@ -113,7 +113,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [bf2_6axis_dev] https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot. 
 
--Other branches: Deprecated legacy code.
+- Other branches: Deprecated legacy code.
 
 ## Credits
 
