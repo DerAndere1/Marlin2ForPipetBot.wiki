@@ -18,7 +18,14 @@ The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is b
 
 Multi-axis-Marlin supports up to six non-extruder axes (NON_E_AXES) plus 
 extruders (XYZIJKE or XYZUVWE or XYZABCE). 
-At the time of this writing only a subset of the Marlin G-code dialect is supported:
+At the time of this writing, LINEAR_AXES >= 5 results in unexpected movements with G28 and G1. Therefore, in the branch 6axis_PR1 compilation with LINEAR_AXES is prevented by a sanity check. To test LINEAR_AXES >= 5, install an emergency kill switch to be able to instantly abort movement of the machine and delete the following lines from src/inc/SanityCheck.h:
+```
+#if LINEAR_AXES >= 5
+  #error "LINEAR AXES >= 5 not yet supported, it causes unsafe movements. Developers should have a kill switch installed to stop movement before removing this check."
+#endif
+```
+
+Only a subset of the Marlin G-code dialect is supported:
 
 - G1, G28, G90, G91, G92 (partially) 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M502, M503
