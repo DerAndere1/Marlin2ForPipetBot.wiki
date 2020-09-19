@@ -122,6 +122,8 @@ Multi-axis support for Marlin firmware is developed by:
     Garbriel Beraldo [@GabrielBeraldo] - Brasil
     Olivier Briand [@hobiseven] - France
     Wolverine [@MohammadSDGHN] - Undisclosed 
+    bilsef [@bilsef] - Undisclosed 
+    FNeo31 [@FNeo31] - Undisclosed 
 
 Multi-axis Marlin firmware is based on [Marlin firmware](https://github.com/MarlinFirmware/Marlin)
 The current Marlin dev team consists of:
@@ -143,7 +145,7 @@ The current Marlin dev team consists of:
 | Wolverine | [@MohammadSDGHN](https://github.com/MohammadSDGHN) | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
 | bilsef | [@bilsef](https://github.com/bilsef) | testing, code review, bugfixes |
 | FNeo31 | [@FNeo31](https://github.com/FNeo31) | added experimental drilling cyles (G81, G82, G83) |
-| MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware
+| MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware |
 
 ## Licensing information
 ```
