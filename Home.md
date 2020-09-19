@@ -142,6 +142,7 @@ The current Marlin dev team consists of:
 | Olivier Briand | @hobiseven | testing, added experimental compatibility with different configurations, code review, FOAMCUTTER_XYUV kinematics |
 | Wolverine | @MohammadSDGHN | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
 | bilsef | @bilsef | testing, code review, bugfixes |
+| FNeo31 | @FNeo31 | added experimental drilling cyles (G81, G82, G83) |
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware
 
 ## Licensing information
