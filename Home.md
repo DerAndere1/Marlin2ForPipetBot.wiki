@@ -137,10 +137,11 @@ The current Marlin dev team consists of:
 
 |Author | Contact | Contribution |
 |-------|---------|--------------|
-| DerAndere | @DerAndere1 | main developer of multi-axis support, idea, initial implementation, ASYNC_SECONDARY_AXES kinematics |
+| DerAndere | @DerAndere1 | main developer of multi-axis support, idea, initial implementation, ASYNC_SECONDARY_AXES kinematics, bugfixes |
 | Gabriel Beraldo | @GabrielBeraldo |: hardware debugging, bugfixes yielding first working prototype (fix for non-moving additional axes, fix EEPROM) |
 | Olivier Briand | @hobiseven | testing, added experimental compatibility with different configurations, code review, FOAMCUTTER_XYUV kinematics |
 | Wolverine | @MohammadSDGHN | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
+| bilsef | @bilsef | testing, code review, bugfixes |
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware
 
 ## Licensing information
