@@ -126,7 +126,8 @@ Multi-axis support for Marlin firmware is developed by:
     FNeo31 [@FNeo31] - Undisclosed
     Scott Lahteine [@thinkyhead] - USA
 
-Multi-axis-Marlin firmware is based on [Marlin firmware](https://github.com/MarlinFirmware/Marlin)
+Multi-axis-Marlin firmware is based on [Marlin firmware](https://github.com/MarlinFirmware/Marlin).
+
 The current Marlin dev team consists of:
 
     Scott Lahteine [@thinkyhead] - USA
