@@ -1,4 +1,4 @@
-# Multi-axis Marlin firmware
+# Multi-axis-Marlin firmware
 
 Copyright 2018 - 2020 DerAndere
 
@@ -98,9 +98,9 @@ I (AXIS4), J (AXIS5), K (AXIS6).
 
 Allowed values: ['I', 'J', 'K', 'A', 'B', 'C', 'U', 'V', 'W'] 
 
-## Building Multi-axis Marlin firmware
+## Building Multi-axis-Marlin firmware
 
-To build Multi-axis Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
+To build Multi-axis-Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
 
 The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development: 
 
