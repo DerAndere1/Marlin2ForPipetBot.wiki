@@ -53,12 +53,14 @@ Important options are:
 
 Define `ASYNC_SECONDARY_AXES` for a CNC machine with NON_E_AXES > 3 where primary axes XYZ are
 coordinated. Optional additional axes I(, J(, K)) are uncoordinated
-(asynchronous). Leave disabled (commented out) for coordinated movement of all axes.
+(asynchronous). Leave disabled (commented out) for coordinated movement of all axes. 
+Currently broken: Does (almost) nothing.
 
 ### `FOAMCUTTER_XYUV`
 
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
-of the two wire ends are controlled by parallel axes Y, V.
+of the two wire ends are controlled by parallel axes Y, V. Currently only works with `NON_E_AXES 5`.A dummy 
+pin number can be assigned to pins for the Z axis.)
 
 ### `NON_E_AXES`
 
