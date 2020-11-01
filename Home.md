@@ -22,7 +22,7 @@ extruders (e.g. XYZIJKE or XYZUVWE or XYZABCE).
 Only a subset of the Marlin G-code dialect is supported:
 
 - G1, G28, G90, G91, G92, T0, T1 
-- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M501, M502, M503, M504
+- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
 
