@@ -21,8 +21,8 @@ extruders (e.g. XYZIJKE or XYZUVWE or XYZABCE).
 
 Only a subset of the Marlin G-code dialect is supported:
 
-- G1, G28, G90, G91, G92 (partially) 
-- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M502, M503
+- G1, G28, G90, G91, G92, T0, T1 
+- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M501, M502, M503, M504
 
 Default axis names are:
 
@@ -115,6 +115,32 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 - [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot. 
 
 - Other branches: Deprecated legacy code.
+
+## Supported Configuration options:
+
+Currently the configs by hobiseven are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. 
+
+- *_DRIVER_TYPE A4988
+- *_DRIVER_TYPE DRV8825
+- *_DRIVER_TYPE TMC5160
+- NON_E_AXES 3
+- NON_E_AXES 4
+- NON_E_AXES 5
+- EXTRUDERS 0
+- EXTRUDERS 1
+- EXTRUDERS 2
+- [DEBUG_LEVELING;], [DEBUG_PINS;]
+- [dogm display (possibly not all menus work flawlessly with axes I,J,K)]
+- One stepper driver per axis
+
+Boards:
+- ANET_10 // Melzi_optiboot
+- RAMPS_14_EFB
+- MKS Rumba32
+- ALFAWISE_U20 (?)
+- ALFAWISE_U30 (?)
+- Teensy 3.6
+
 
 ## Credits
 
