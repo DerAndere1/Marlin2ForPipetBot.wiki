@@ -16,8 +16,8 @@ __Not for production use. Use with caution!__
 
 The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is based on MarlinFirmware/Marlin after the release of version 2.0.6 (bugfix-2.0.x from 2020-08-22, https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3 or later)
 
-Multi-axis-Marlin supports up to six non-extruder axes (NON_E_AXES) plus 
-extruders (e.g. XYZIJKE or XYZUVWE or XYZABCE). 
+Multi-axis-Marlin supports up to six non-extruder axes (LINEAR_AXES) plus 
+extruders (e.g. XYZABCE or XYZUVWE). 
 
 Only a subset of the Marlin G-code dialect is supported:
 
@@ -26,47 +26,42 @@ Only a subset of the Marlin G-code dialect is supported:
 
 Default axis names are:
 
-| NON_E_AXES | Default axis codes |
-|------------|--------------------|
-|           3|X, Y, Z, E          |
-|           4|X, Y, Z, I, E       |
-|           5|X, Y, Z, I, J, E    |
-|           6|X, Y, Z, I, J, K, E |
+| LINEAR_AXES | Default axis codes |
+|-------------|--------------------|
+|            3|X, Y, Z, E          |
+|            4|X, Y, Z, A, E       |
+|            5|X, Y, Z, A, B E    |
+|            6|X, Y, Z, A, B, C, E |
 
 Example syntax for movement (G-code G1) for a configuration with `define NON_E_AXES 6`: 
 ```
-G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Ii.iiii] [Jj.jjjj] [Kk.kkkk] [Ee.eeee] [Ff.ffff]
+G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Aa.aaaa] [Bb.bbbb] [Cc.cccc] [Ee.eeee] [Ff.ffff]
 ```
 
 ## Configuration
 
 Configuration is done by editing the file Marlin/Configuration.h. E.g. change
-`define NON_E_AXES 3`
+`define LINEAR_AXES 3`
 
 to: 
 
-`define NON_E_AXES 4`
+`define LINEAR_AXES 4`
 
 Important options are:
-
-### `ASYNC_SECONDARY_AXES`
-
-Define `ASYNC_SECONDARY_AXES` for a CNC machine with NON_E_AXES > 3 where primary axes XYZ are
-coordinated. Optional additional axes I(, J(, K)) are uncoordinated
-(asynchronous). Leave disabled (commented out) for coordinated movement of all axes. 
-Currently broken: Does (almost) nothing.
 
 ### `FOAMCUTTER_XYUV`
 
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
 of the two wire ends are controlled by parallel axes Y, V. Currently only works with `NON_E_AXES 5`.A dummy 
-pin number can be assigned to pins for the Z axis.)
+pin number can be assigned to pins for the Z axis.). 
+Leave FOAMCUTTER_XYUV deactivated for default behaviour (coordinated movement of all axes). 
 
-### `NON_E_AXES`
 
-`NON_E_AXES`: 
+### `LINEAR_AXES`
+
+`LINEAR_AXES`: 
 The number of axes that are not used for extruders (axes that
-benefit from endstops and homing). `NON_E_AXES` > `3` requires definition of
+benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 `[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
 `[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG` and definition of the
 respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
@@ -83,9 +78,6 @@ Axis codes for additional axes:
 This defines the axis code that is used in G-code commands to 
 reference a specific axis. 
 
-   * 'I' for generic 4th axis
-   * 'J' for generic 5th axis
-   * 'K' for generic 6th axis
    * 'A' for rotational axis parallel to X
    * 'B' for rotational axis parallel to Y
    * 'C' for rotational axis parallel to Z
@@ -94,9 +86,9 @@ reference a specific axis.
    * 'W' for secondary linear axis parallel to Z
 
 Regardless of the settings, firmware-internal axis names are
-I (AXIS4), J (AXIS5), K (AXIS6).
+A (AXIS4), B (AXIS5), C (AXIS6).
 
-Allowed values: ['I', 'J', 'K', 'A', 'B', 'C', 'U', 'V', 'W'] 
+Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
 
 ## Building Multi-axis-Marlin firmware
 
@@ -106,13 +98,13 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. It features the best 6axis support available and is intended to be frequently rebased on the latest [MarlinFirmware/Marlin bugfix-2.0.x. Currently it is based on Marlin bugfix-2.0.x from 2020-08-22, [https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3](https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3) or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeting the 6axis_dev branch are very welcome.  
 
-- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. A long-time goal is to bring multi-axis support into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). In this branch, The configuration option `NON_E_AXES` is renamed to `LINEAR_AXES`.
+- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. A long-time goal is to bring multi-axis support into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). 
 
 - [bf2_6axis_dev14](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev14) branch and similar: Untested internal development branches have consecutivly numbered branch names. Do not expect that anything works.   
 
 - [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is more stable but outdated. This branch is the release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). Currently it is based on Marlin bugfix-2.0.x from 2020-08-22, [https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3](https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3) or later. 
 
-- [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot. 
+- [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot.
 
 - Other branches: Deprecated legacy code.
 
@@ -123,9 +115,9 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - *_DRIVER_TYPE A4988
 - *_DRIVER_TYPE DRV8825
 - *_DRIVER_TYPE TMC5160
-- NON_E_AXES 3
-- NON_E_AXES 4
-- NON_E_AXES 5
+- LINEAR_AXES 3
+- LINEAR_AXES 4
+- LINEAR_AXES 5
 - EXTRUDERS 0
 - EXTRUDERS 1
 - EXTRUDERS 2
