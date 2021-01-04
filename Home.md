@@ -63,10 +63,11 @@ Leave FOAMCUTTER_XYUV deactivated for default behaviour (coordinated movement of
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 `[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
-`[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG` and definition of the
+`[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG`, `[I, [J, [K]]]_ENABLE_ON`, DISABLE_[I, [J, [K]]], [I, [J, [K]]]_MIN_POS, [I, [J, [K]]]_MAX_POS, 
+`[I, [J, [K]]]_HOME_DIR` and definition of the
 respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
-`DEFAULT_MAX_ACCELERATION`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES` and
-`MANUAL_FEEDRATE`.
+`DEFAULT_MAX_ACCELERATION`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
+`MANUAL_FEEDRATE` and `BACKLASH_DISTANCE_MM`.
 
 Allowed values: [3, 4, 5, 6]
 
