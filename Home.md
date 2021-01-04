@@ -52,9 +52,9 @@ Important options are:
 ### `FOAMCUTTER_XYUV`
 
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
-of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`.A dummy 
-pin number can be assigned to pins for the Z axis.). 
-Leave FOAMCUTTER_XYUV deactivated for default behaviour (coordinated movement of all axes). 
+of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`. A dummy 
+pin number can be assigned to pins for the Z axis. 
+Leave FOAMCUTTER_XYUV disabled for default behaviour (coordinated movement of all axes). 
 
 
 ### `LINEAR_AXES`
@@ -67,7 +67,7 @@ benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 `[I, [J, [K]]]_ENABLE_ON`, `DISABLE_[I, [J, [K]]]`, `[I, [J, [K]]]_MIN_POS`, 
 `[I, [J, [K]]]_MAX_POS`, `[I, [J, [K]]]_HOME_DIR`, possibly `DEFAULT_[I, [J, [K]]]JERK`, 
 and definition of the respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
-`DEFAULT_MAX_ACCELERATION`, HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
+`DEFAULT_MAX_ACCELERATION`, `HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
 `MANUAL_FEEDRATE` and possibly also values of `HOMING_BUMP_DIVISOR`,  
 `HOMING_BACKOFF_POST_MM`, `BACKLASH_DISTANCE_MM`.
 
