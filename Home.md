@@ -52,7 +52,7 @@ Important options are:
 ### `FOAMCUTTER_XYUV`
 
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
-of the two wire ends are controlled by parallel axes Y, V. Currently only works with `NON_E_AXES 5`.A dummy 
+of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`.A dummy 
 pin number can be assigned to pins for the Z axis.). 
 Leave FOAMCUTTER_XYUV deactivated for default behaviour (coordinated movement of all axes). 
 
@@ -63,8 +63,9 @@ Leave FOAMCUTTER_XYUV deactivated for default behaviour (coordinated movement of
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 `[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
-`[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG`, `[I, [J, [K]]]_ENABLE_ON`, DISABLE_[I, [J, [K]]], [I, [J, [K]]]_MIN_POS, [I, [J, [K]]]_MAX_POS, 
-`[I, [J, [K]]]_HOME_DIR` and definition of the
+`[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG`, 
+`[I, [J, [K]]]_ENABLE_ON`, `DISABLE_[I, [J, [K]]]`, `[I, [J, [K]]]_MIN_POS`, 
+`[I, [J, [K]]]_MAX_POS`, `[I, [J, [K]]]_HOME_DIR` and definition of the
 respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
 `DEFAULT_MAX_ACCELERATION`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
 `MANUAL_FEEDRATE` and `BACKLASH_DISTANCE_MM`.
