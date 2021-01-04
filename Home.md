@@ -86,7 +86,7 @@ reference a specific axis.
    * 'W' for secondary linear axis parallel to Z
 
 Regardless of the settings, firmware-internal axis names are
-A (AXIS4), B (AXIS5), C (AXIS6).
+I (AXIS4), J (AXIS5), K (AXIS6).
 
 Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
 
