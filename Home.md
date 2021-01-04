@@ -16,7 +16,7 @@ __Not for production use. Use with caution!__
 
 The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is based on MarlinFirmware/Marlin after the release of version 2.0.6 (bugfix-2.0.x from 2020-08-22, https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3 or later)
 
-Multi-axis-Marlin supports up to six non-extruder axes (LINEAR_AXES) plus 
+Multi-axis-Marlin supports up to six non-extruder axes (`LINEAR_AXES`) plus 
 extruders (e.g. XYZABCE or XYZUVWE). 
 
 Only a subset of the Marlin G-code dialect is supported:
@@ -30,10 +30,10 @@ Default axis names are:
 |-------------|--------------------|
 |            3|X, Y, Z, E          |
 |            4|X, Y, Z, A, E       |
-|            5|X, Y, Z, A, B E    |
+|            5|X, Y, Z, A, B, E    |
 |            6|X, Y, Z, A, B, C, E |
 
-Example syntax for movement (G-code G1) for a configuration with `define NON_E_AXES 6`: 
+Example syntax for movement (G-code G1) for a configuration with `#define LINEAR_AXES 6`: 
 ```
 G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Aa.aaaa] [Bb.bbbb] [Cc.cccc] [Ee.eeee] [Ff.ffff]
 ```
@@ -41,11 +41,11 @@ G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Aa.aaaa] [Bb.bbbb] [Cc.cccc] [Ee.eeee] [Ff.fff
 ## Configuration
 
 Configuration is done by editing the file Marlin/Configuration.h. E.g. change
-`define LINEAR_AXES 3`
+`#define LINEAR_AXES 3`
 
 to: 
 
-`define LINEAR_AXES 4`
+`#define LINEAR_AXES 4`
 
 Important options are:
 
@@ -65,10 +65,11 @@ benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 `[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
 `[I, [J, [K]]]_STOP_PIN`, `USE_[I, [J, [K]]][MIN || MAX]_PLUG`, 
 `[I, [J, [K]]]_ENABLE_ON`, `DISABLE_[I, [J, [K]]]`, `[I, [J, [K]]]_MIN_POS`, 
-`[I, [J, [K]]]_MAX_POS`, `[I, [J, [K]]]_HOME_DIR` and definition of the
-respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
-`DEFAULT_MAX_ACCELERATION`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
-`MANUAL_FEEDRATE` and `BACKLASH_DISTANCE_MM`.
+`[I, [J, [K]]]_MAX_POS`, `[I, [J, [K]]]_HOME_DIR`, possibly `[I, [J, [K]]]_JERK`, 
+and definition of the respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
+`DEFAULT_MAX_ACCELERATION`, HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
+`MANUAL_FEEDRATE` and possibly also values of `HOMING_BUMP_DIVISOR`,  
+`HOMING_BACKOFF_POST_MM`, `BACKLASH_DISTANCE_MM`.
 
 Allowed values: [3, 4, 5, 6]
 
