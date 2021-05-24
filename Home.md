@@ -6,7 +6,8 @@ Copyright 2018 - 2021 DerAndere
 
 Multi-axis-Marlin firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 Supports up to six (6) non-extruder axes plus tools (extruders / laser / mill / hobby servos / hot wire foam cutters). 
-If additional axes contribute to tool positioning, you currently have to implement your own kinematic model. Only one kinematic model with more than 3 non-extruder-axes is currently supported: FOAMCUTTER_XYUV (see below). 
+By default the firmware is suitable for cartesian machines where only axes X, Y, Z contribute to tool-positioning, while additional axes can be used to move toolchangers or tools such as pumps. 
+Only one kinematic model with more than 3 non-extruder-axes that contribute to tool-positioning is currently supported: FOAMCUTTER_XYUV (see below). If you have a different machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model or develop a post-processor that translates desired tool positions to compatible G-code.  
   
 Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues can be reported to DerAndere1 [here](https://github.com/DerAndere1/Marlin/issues). If you want to add support with more hardware or optimize compatibility with other software features, you are welcome to (re)base your changes onto the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/6axis_dev) and create pull requests.  
 Please test this firmware and let us know if it misbehaves in any way. 
@@ -102,7 +103,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. It features the best 6axis support available and is intended to be frequently rebased on the latest [MarlinFirmware/Marlin bugfix-2.0.x. Currently it is based on Marlin bugfix-2.0.x from 2020-08-22, [https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3](https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3) or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeting the 6axis_dev branch are very welcome.  
 
-- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. A long-time goal is to bring multi-axis support into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). 
+- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. A long-time goal is to bring multi-axis support into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). Currently, this branch is more advanced than 6axis_dev due to cooperation with upstream MarlinFirmware/Marlin. Because this branch is in heavy development, it is broken most of the time. C/C++-developers are welcome to test and contribute pull-requests to get the pull request merged into upstream MarlinFirmware/Marlin.
 
 - [bf2_6axis_dev14](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev14) branch and similar: Untested internal development branches have consecutivly numbered branch names. Do not expect that anything works.   
 
@@ -119,6 +120,7 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - *_DRIVER_TYPE A4988
 - *_DRIVER_TYPE DRV8825
 - *_DRIVER_TYPE TMC5160
+- *_DRIVER_TYPE TMC2226
 - LINEAR_AXES 3
 - LINEAR_AXES 4
 - LINEAR_AXES 5
@@ -130,12 +132,13 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - One stepper driver per axis
 
 Boards:
-- ANET_10 // Melzi_optiboot
+- ANET_10 // for optiboot bootloader, use default_envs = melzi_optiboot or sanguino1284p (in avr.ini env:sanguino1284p, add upload_speed = 115200)
 - RAMPS_14_EFB
 - MKS Rumba32
 - ALFAWISE_U20 (?)
 - ALFAWISE_U30 (?)
 - Teensy 3.6
+- BTT GTR V1.0 with M5 V1.0 board
 
 
 ## Credits
