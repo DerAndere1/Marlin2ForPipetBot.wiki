@@ -16,7 +16,7 @@ Volunteers are standing by!
 
 __Not for production use. Use with caution!__
 
-The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is based on MarlinFirmware/Marlin after the release of version 2.0.6 (bugfix-2.0.x from 2020-08-22, https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3 or later)
+The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is based on MarlinFirmware/Marlin after the release of version 2.0.8.1 (bugfix-2.0.x from 2021-05-24, https://github.com/MarlinFirmware/Marlin/commit/dd4990252e891cdfe56cb7d6e3bbe1e6289be649 or later)
 
 Multi-axis-Marlin supports up to six non-extruder axes (`LINEAR_AXES`) plus 
 extruders (e.g. XYZABCE or XYZUVWE). 
@@ -72,6 +72,7 @@ and definition of the respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAU
 `DEFAULT_MAX_ACCELERATION`, `HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
 `MANUAL_FEEDRATE` and possibly also values of `HOMING_BUMP_DIVISOR`,  
 `HOMING_BACKOFF_POST_MM`, `BACKLASH_DISTANCE_MM`.
+For bed-leveling, NOZZLE_TO_PROBE_OFFSETS has to be extended with elemets of value 0.
 
 Allowed values: [3, 4, 5, 6]
 
@@ -127,7 +128,8 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - EXTRUDERS 0
 - EXTRUDERS 1
 - EXTRUDERS 2
-- [DEBUG_LEVELING;], [DEBUG_PINS;]
+- DEBUG_LEVELING
+- DEBUG_PINS
 - [dogm display (possibly not all menus work flawlessly with axes I,J,K)]
 - One stepper driver per axis
 
