@@ -1,15 +1,17 @@
-# Multi-axis-Marlin firmware
+# Marlin2ForPipetBot firmware
 
 Copyright 2018 - 2021 DerAndere
 
-## Multi-axis-Marlin firmware for multi-axis 3D printers, CNC machines and lab robots 
+## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
-Multi-axis-Marlin firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
+Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) on 5th June 2021, so support for up to 6 non-extruder axes will be part of an upcoming release of [official MarlinFirmware/Marlin](https://marlinfw.org/). Code from [this repository (DerAndere1/Marlin)] may contain additional multi axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
+
+Marlin2ForPipetBot is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 Supports up to six (6) non-extruder axes plus tools (extruders / laser / mill / hobby servos / hot wire foam cutters). 
 By default the firmware is suitable for cartesian machines where only axes X, Y, Z contribute to tool-positioning, while additional axes can be used to move toolchangers or tools such as pumps. 
 Only one kinematic model with more than 3 non-extruder-axes that contribute to tool-positioning is currently supported: FOAMCUTTER_XYUV (see below). If you have a different machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model or develop a post-processor that translates desired tool positions to compatible G-code.  
   
-Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues can be reported to DerAndere1 [here](https://github.com/DerAndere1/Marlin/issues). If you want to add support with more hardware or optimize compatibility with other software features, you are welcome to (re)base your changes onto the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/6axis_dev) and create pull requests.  
+Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues related to multi-axis support can be reported to DerAndere1 [here](https://github.com/DerAndere1/Marlin/issues). If you want to add support for more hardware or optimize compatibility with other software features, please first consider to fork MarlinFirmware/Marlin and contribute directly to upstream MarlinFirmware/Marlin according to [their guidelines](https://marlinfw.org/docs/development/contributing.html). If merging your changes into MarlinFirmware/Marlin is not an option, you are welcome to (re)base your changes onto the [6axis_dev branch of DerAndere1/Marlin](https://github.com/DerAndere1/Marlin/tree/6axis_dev) and create pull requests tageting the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/6axis_dev).  
 Please test this firmware and let us know if it misbehaves in any way. 
 
 Volunteers are standing by!
@@ -104,7 +106,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. Currently it is based on Marlin bugfix-2.0.x from 2021-05-24, [https://github.com/MarlinFirmware/Marlin/commit/dd4990252e891cdfe56cb7d6e3bbe1e6289be649](https://github.com/MarlinFirmware/Marlin/commit/dd4990252e891cdfe56cb7d6e3bbe1e6289be649) or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeting the 6axis_dev branch are very welcome.  
 
-- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. A long-time goal is to bring multi-axis support into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). Currently, this branch is more advanced than 6axis_dev due to cooperation with upstream MarlinFirmware/Marlin. Because this branch is in heavy development, it is broken most of the time. C/C++-developers are welcome to test and contribute pull-requests to get 6axis support merged into upstream MarlinFirmware/Marlin.
+- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. This was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). Currently, this branch is more advanced than 6axis_dev due to cooperation with upstream MarlinFirmware/Marlin. 
 
 - [bf2_6axis_dev14](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev14) branch and similar: Untested internal development branches have consecutivly numbered branch names. Do not expect that anything works.   
 
@@ -187,7 +189,7 @@ The current Marlin dev team consists of:
  *
  * Based on:
  * Marlin 3D Printer Firmware
- * Copyright (c) 2020 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
