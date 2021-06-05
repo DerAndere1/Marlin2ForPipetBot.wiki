@@ -74,7 +74,8 @@ and definition of the respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAU
 `DEFAULT_MAX_ACCELERATION`, `HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
 `MANUAL_FEEDRATE` and possibly also values of `HOMING_BUMP_DIVISOR`,  
 `HOMING_BACKOFF_POST_MM`, `BACKLASH_DISTANCE_MM`.
-For bed-leveling, NOZZLE_TO_PROBE_OFFSETS has to be extended with elemets of value 0.
+For bed-leveling, `NOZZLE_TO_PROBE_OFFSETS` has to be extended with elemets of value 0
+until the number of elements is equal to the value of `LINEAR_AXES`.
 
 Allowed values: [3, 4, 5, 6]
 
@@ -97,6 +98,18 @@ Regardless of the settings, firmware-internal axis names are
 I (AXIS4), J (AXIS5), K (AXIS6).
 
 Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
+
+
+### `EVENT_GCODE_TOOLCHANGE_TO`
+
+`EVENT_GCODE_TOOLCHANGE_TO`, `EVENT_GCODE_TOOLCHANGE_T1`:
+Event Gcodes to be executed when the printer receives toolchange commands `T0` or `T1`, respectively. 
+
+Allowed values: a string containing G-code commands seperated by `\n`, e.g:
+
+```
+#define EVENT_GCODE_TOOLCHANGE_TO "G28 A\nG28 B\nG1 A0 B5 F100"
+```
 
 ## Building Multi-axis-Marlin firmware
 
@@ -127,6 +140,7 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - LINEAR_AXES 3
 - LINEAR_AXES 4
 - LINEAR_AXES 5
+- LINEAR_AXES 6
 - EXTRUDERS 0
 - EXTRUDERS 1
 - EXTRUDERS 2
