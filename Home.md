@@ -4,7 +4,7 @@ Copyright 2018 - 2021 DerAndere
 
 ## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
-Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) on 5th June 2021, so support for up to 6 non-extruder axes will be part of an upcoming release of [official MarlinFirmware/Marlin](https://marlinfw.org/). Code from [this repository (DerAndere1/Marlin)] may contain additional multi axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
+Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) on 5th June 2021, so support for up to 6 non-extruder axes will be part of an upcoming release of [official MarlinFirmware/Marlin](https://marlinfw.org/). Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
 
 Marlin2ForPipetBot is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 Supports up to six (6) non-extruder axes plus tools (extruders / laser / mill / hobby servos / hot wire foam cutters). 
