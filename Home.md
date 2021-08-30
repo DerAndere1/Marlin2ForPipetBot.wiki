@@ -125,7 +125,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). This branch is now outdated. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-- [9axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is used to develop suppport for up to 10 non-extruder axes. The goal is to prepare a pull request to merge it into upstream MarlinFirmware/Marlin. This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.
+- [9axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch is used to develop suppport for up to 10 non-extruder axes. The goal is to prepare a pull request to merge it into upstream MarlinFirmware/Marlin. This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.
 
 - Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
