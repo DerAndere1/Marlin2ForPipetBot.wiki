@@ -115,19 +115,19 @@ Allowed values: a string containing G-code commands seperated by `\n`, e.g:
 
 To build Multi-axis-Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
 
+The most stable Marlin Firmware with support for up to 6 axes is current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin). All contributions that are not specific to pipetting robots should be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0 and a pull requests targeting https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x should be prepared.
+
 The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development: 
 
-- [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) branch is the current feature branch used for testing of Multi-axis Marlin. Currently it is based on Marlin bugfix-2.0.x from 2021-05-24, [https://github.com/MarlinFirmware/Marlin/commit/dd4990252e891cdfe56cb7d6e3bbe1e6289be649](https://github.com/MarlinFirmware/Marlin/commit/dd4990252e891cdfe56cb7d6e3bbe1e6289be649) or later. If you want to participate in the development, (re)base your contributions on this branch. Pull requests targeting the 6axis_dev branch are very welcome.  
+- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is the stable release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). It is optimized and preconfigured for the [PipetBot-A8](https://derandere.gitlab.io/pipetbot-a8) by default. Currently it is based on Marlin bugfix-2.0.x from 2021-08-30, [https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94](https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94) or later. 
 
-- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is like 6axis_dev but without config files. This was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). Currently, this branch is more advanced than 6axis_dev due to cooperation with upstream MarlinFirmware/Marlin. 
+- [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) branch is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot.
 
-- [bf2_6axis_dev14](https://github.com/DerAndere1/Marlin/tree/bf2_6axis_dev14) branch and similar: Untested internal development branches have consecutivly numbered branch names. Do not expect that anything works.   
+- [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). This branch is now outdated. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is more stable but outdated. This branch is the release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). Currently it is based on Marlin bugfix-2.0.x from 2020-08-22, [https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3](https://github.com/MarlinFirmware/Marlin/commit/434e43cc42f782d5fbe89db21f97571c71ad62f3) or later. 
+- [9axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch is used to develop suppport for up to 10 non-extruder axes. The goal is to prepare a pull request to merge it into upstream MarlinFirmware/Marlin. This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.
 
-- [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot.
-
-- Other branches: Deprecated legacy code.
+- Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
 ## Supported Configuration options:
 
@@ -137,6 +137,7 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - *_DRIVER_TYPE DRV8825
 - *_DRIVER_TYPE TMC5160
 - *_DRIVER_TYPE TMC2226
+- *_DRIVER_TYPE TMC2209
 - LINEAR_AXES 3
 - LINEAR_AXES 4
 - LINEAR_AXES 5
@@ -148,6 +149,7 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - DEBUG_PINS
 - [dogm display (possibly not all menus work flawlessly with axes I,J,K)]
 - One stepper driver per axis
+- AUTO_BED_LEVELING_3POINT
 
 Boards:
 - ANET_10 // for optiboot bootloader, use default_envs = melzi_optiboot or sanguino1284p (in avr.ini env:sanguino1284p, add upload_speed = 115200)
@@ -170,6 +172,7 @@ Multi-axis support for Marlin firmware is developed by:
     bilsef [@bilsef] - Undisclosed 
     FNeo31 [@FNeo31] - Undisclosed
     Scott Lahteine [@thinkyhead] - USA
+    HendrikJan-5D [@HendrikJan-5D] - Undisclosed
 
 Multi-axis-Marlin firmware is based on [Marlin firmware](https://github.com/MarlinFirmware/Marlin).
 
