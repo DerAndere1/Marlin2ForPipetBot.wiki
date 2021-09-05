@@ -152,7 +152,7 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - AUTO_BED_LEVELING_3POINT
 
 Boards:
-- ANET_10 // for optiboot bootloader, use default_envs = melzi_optiboot or sanguino1284p (in avr.ini env:sanguino1284p, add upload_speed = 115200)
+- ANET_10
 - RAMPS_14_EFB
 - MKS Rumba32
 - ALFAWISE_U20 (?)
@@ -195,7 +195,7 @@ The current Marlin dev team consists of:
 | Wolverine | [@MohammadSDGHN](https://github.com/MohammadSDGHN) | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
 | bilsef | [@bilsef](https://github.com/bilsef) | testing, code review, bugfixes (fix movement of additional axes, fix types.h, fix EEPROM)|
 | FNeo31 | [@FNeo31](https://github.com/FNeo31) | added experimental drilling cyles (G81, G82, G83) |
-| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC |
+| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 10 axis prototype |
 | Scott Lahteine | [@thinkyhead](https://github.com/thinkyhead) | code review, refactoring | 
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware |
 
