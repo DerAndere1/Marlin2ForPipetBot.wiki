@@ -66,14 +66,32 @@ Leave FOAMCUTTER_XYUV disabled for default behaviour (coordinated movement of al
 `LINEAR_AXES`: 
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
-`[[I, [J, [K]]]_STEP_PIN`, `[I, [J, [K]]]_ENABLE_PIN`, `[I, [J, [K]]]_DIR_PIN`,
-`[I, [J, [K]]]_STOP_PIN` (for available pins, see the `pins/pins_YOURMOTHERBOARD.h` file for your board), `USE_[I, [J, [K]]][MIN || MAX]_PLUG`, 
-`[I, [J, [K]]]_ENABLE_ON`, `DISABLE_[I, [J, [K]]]`, `[I, [J, [K]]]_MIN_POS`, 
-`[I, [J, [K]]]_MAX_POS`, `[I, [J, [K]]]_HOME_DIR`, possibly `DEFAULT_[I, [J, [K]]]JERK`, 
-and definition of the respective values of `DEFAULT_AXIS_STEPS_PER_UNIT`, `DEFAULT_MAX_FEEDRATE`,
-`DEFAULT_MAX_ACCELERATION`, `HOMING_FEEDRATE_MM_M`, `AXIS_RELATIVE_MODES`, `MICROSTEP_MODES`,
-`MANUAL_FEEDRATE` and possibly also values of `HOMING_BUMP_DIVISOR`,  
-`HOMING_BACKOFF_POST_MM`, `BACKLASH_DISTANCE_MM`.
+- `[[I, [J, [K]]]_STEP_PIN`
+- `[I, [J, [K]]]_ENABLE_PIN` 
+- `[I, [J, [K]]]_DIR_PIN`
+- `[I, [J, [K]]]_STOP_PIN` (for available pins, see the `pins/pins_YOURMOTHERBOARD.h` file for your board)
+- `USE_[I, [J, [K]]][MIN || MAX]_PLUG`
+- `[I, [J, [K]]]_ENABLE_ON`
+- `DISABLE_[I, [J, [K]]]`
+- `[I, [J, [K]]]_MIN_POS`
+- `[I, [J, [K]]]_MAX_POS`
+- `[I, [J, [K]]]_HOME_DIR`
+- possibly `DEFAULT_[I, [J, [K]]]JERK`
+
+and definition of the respective values of 
+- `DEFAULT_AXIS_STEPS_PER_UNIT`
+- `DEFAULT_MAX_FEEDRATE`,
+`DEFAULT_MAX_ACCELERATION`
+- `HOMING_FEEDRATE_MM_M`
+- `AXIS_RELATIVE_MODES`
+- `MICROSTEP_MODES`,
+`MANUAL_FEEDRATE`
+
+and possibly also values of 
+- `HOMING_BUMP_DIVISOR`
+- `HOMING_BACKOFF_POST_MM`
+- `BACKLASH_DISTANCE_MM`
+
 For bed-leveling, `NOZZLE_TO_PROBE_OFFSETS` has to be extended with elemets of value 0
 until the number of elements is equal to the value of `LINEAR_AXES`.
 
