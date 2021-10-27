@@ -57,8 +57,8 @@ Important options are:
 
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
 of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`. A dummy 
-pin number can be assigned to pins for the Z axis. 
-Leave FOAMCUTTER_XYUV disabled for default behaviour (coordinated movement of all axes). 
+pin number can be assigned to pins for the unused Z axis. 
+Leave FOAMCUTTER_XYUV disabled for default behaviour (stepper velocities are calculated by multidimensional linear interpolation over *all* axes). 
 
 
 ### `LINEAR_AXES`
