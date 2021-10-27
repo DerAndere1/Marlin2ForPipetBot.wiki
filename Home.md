@@ -66,7 +66,7 @@ Leave FOAMCUTTER_XYUV disabled for default behaviour (coordinated movement of al
 `LINEAR_AXES`: 
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
-- `[[I, [J, [K]]]_STEP_PIN`
+- `[I, [J, [K]]]_STEP_PIN`
 - `[I, [J, [K]]]_ENABLE_PIN` 
 - `[I, [J, [K]]]_DIR_PIN`
 - `[I, [J, [K]]]_STOP_PIN` (for available pins, see the `pins/pins_YOURMOTHERBOARD.h` file for your board)
