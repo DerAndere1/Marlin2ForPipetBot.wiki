@@ -25,7 +25,7 @@ extruders (e.g. XYZABCE or XYZUVWE).
 
 Only a subset of the Marlin G-code dialect is supported:
 
-- G1, G28, G90, G91, G92, T0, T1 
+- G1, G2, G3, G28, G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
@@ -143,7 +143,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). This branch is now outdated. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-- [9axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch is used to develop suppport for up to 10 non-extruder axes. The goal is to prepare a pull request to merge it into upstream MarlinFirmware/Marlin. This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.
+- [10axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch is used to develop suppport for up to 10 (EDIT: 9) non-extruder axes.  Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints). The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. A [pull request to get this merged it into upstream MarlinFirmware/Marlin is open](https://github.com/MarlinFirmware/Marlin/pull/22822). This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0. Pull requests targeting the [10axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch are welcome.
 
 - Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
