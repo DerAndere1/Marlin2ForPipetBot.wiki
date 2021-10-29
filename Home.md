@@ -41,6 +41,9 @@ Example syntax for movement (G-code G1) for a configuration with `#define LINEAR
 ```
 G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Aa.aaaa] [Bb.bbbb] [Cc.cccc] [Ee.eeee] [Ff.ffff]
 ```
+For G-code syntax supported by [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), see
+https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
+
 
 ## Configuration
 
@@ -112,7 +115,7 @@ reference a specific axis.
    * 'V' for secondary linear axis parallel to Y
    * 'W' for secondary linear axis parallel to Z
 
-Regardless of the settings, firmware-internal axis names are
+Regardless of the settings, firmware-internal axis identifiers are
 I (AXIS4), J (AXIS5), K (AXIS6).
 
 Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
