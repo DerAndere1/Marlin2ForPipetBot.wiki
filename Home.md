@@ -9,7 +9,7 @@ Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfi
 Marlin2ForPipetBot is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 Supports up to six (6) non-extruder axes plus tools (extruders / laser / mill / hobby servos / hot wire foam cutters). 
 By default the firmware is suitable for cartesian machines where only axes X, Y, Z contribute to tool-positioning, while additional axes can be used to move toolchangers or tools such as pumps. 
-Only one kinematic model with more than 3 non-extruder-axes that contribute to tool-positioning is currently supported: FOAMCUTTER_XYUV (see below). If you have a different machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model or develop a post-processor that translates desired tool positions to compatible G-code.  
+Only one kinematic model with more than 3 non-extruder-axes that contribute to tool-positioning is currently supported: FOAMCUTTER_XYUV (see below). If you have a different machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.  
   
 Additional documentation can be found on the [PipetBot-A8 project page](https://derandere.gitlab.io/pipetbot-a8) that is part of the [website by DerAndere](https://derandere.gitlab.io). Issues related to multi-axis support can be reported to DerAndere1 [here](https://github.com/DerAndere1/Marlin/issues). If you want to add support for more hardware or optimize compatibility with other software features, please first consider to fork [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) and contribute directly to upstream MarlinFirmware/Marlin according to [their guidelines](https://marlinfw.org/docs/development/contributing.html). If merging your changes into MarlinFirmware/Marlin is not an option, you are welcome to (re)base your changes onto the [6axis_dev branch of DerAndere1/Marlin](https://github.com/DerAndere1/Marlin/tree/6axis_dev) and create pull requests tageting the [6axis_dev branch](https://github.com/DerAndere1/Marlin/tree/6axis_dev).  
 Please test this firmware and let us know if it misbehaves in any way. 
@@ -25,7 +25,7 @@ extruders (e.g. XYZABCE or XYZUVWE).
 
 Only a subset of the Marlin G-code dialect is supported:
 
-- G0, G1, G28, G90, G91, G92, T0, T1 
+- G0, G1, G28, G29, G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
@@ -61,7 +61,7 @@ Important options are:
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
 of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`. A dummy 
 pin number can be assigned to pins for the unused Z axis. 
-Leave FOAMCUTTER_XYUV disabled for default behaviour (stepper velocities are calculated using multidimensional linear interpolation over *all* axes). 
+Leave FOAMCUTTER_XYUV disabled for default behaviour (stepper velocities are calculated using multidimensional linear interpolation over *all* axes).
 
 
 ### `LINEAR_AXES`
@@ -146,13 +146,13 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). This branch is now outdated. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-- [10axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch is used to develop suppport for up to 10 (EDIT: 9) non-extruder axes.  Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints. The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. A [pull request to get this merged it into upstream MarlinFirmware/Marlin is open](https://github.com/MarlinFirmware/Marlin/pull/22822). This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0. Pull requests targeting the [10axis_PR1](https://github.com/DerAndere1/Marlin/tree/9axis_PR1) branch are welcome.
+- [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch is used to develop suppport for up to nine (9) non-extruder axes.  Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints. The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. A [pull request to get this merged it into upstream MarlinFirmware/Marlin is open](https://github.com/MarlinFirmware/Marlin/pull/23112). This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0. Pull requests targeting the [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch are welcome.
 
 - Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
 ## Supported Configuration options:
 
-Currently the configs by hobiseven are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. 
+Currently the configs by hobiseven and HendrikJan-5D are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. Experienced useres are encouraged to experiment with other config settings and report at https://github.com/DerAndere1/Marlin/issues if something works or not. All at your own risk - be ready to push the emergency stop button at any time.
 
 - *_DRIVER_TYPE A4988
 - *_DRIVER_TYPE DRV8825
@@ -163,14 +163,19 @@ Currently the configs by hobiseven are the only ones that were tested. Below I l
 - LINEAR_AXES 4
 - LINEAR_AXES 5
 - LINEAR_AXES 6
+- LINEAR_AXES 7
+- LINEAR_AXES 8
+- LINEAR_AXES 9
 - EXTRUDERS 0
 - EXTRUDERS 1
 - EXTRUDERS 2
 - DEBUG_LEVELING
 - DEBUG_PINS
-- [dogm display (possibly not all menus work flawlessly with axes I,J,K)]
-- One stepper driver per axis
+- [dogm display (possibly not all menus work flawlessly with axes I,J,K,U,V,W)]
+- One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
 - AUTO_BED_LEVELING_3POINT
+- AUTO_BED_LEVELING_LINEAR
+
 
 Boards:
 - ANET_10
@@ -216,7 +221,7 @@ The current Marlin dev team consists of:
 | Wolverine | [@MohammadSDGHN](https://github.com/MohammadSDGHN) | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
 | bilsef | [@bilsef](https://github.com/bilsef) | testing, code review, bugfixes (fix movement of additional axes, fix types.h, fix EEPROM)|
 | FNeo31 | [@FNeo31](https://github.com/FNeo31) | added experimental drilling cyles (G81, G82, G83) |
-| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 10 axis prototype |
+| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 9 axis prototype |
 | Scott Lahteine | [@thinkyhead](https://github.com/thinkyhead) | code review, refactoring | 
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware |
 
