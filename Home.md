@@ -175,6 +175,7 @@ Currently the configs by hobiseven and HendrikJan-5D are the only ones that were
 - One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
 - AUTO_BED_LEVELING_3POINT
 - AUTO_BED_LEVELING_LINEAR
+- SAFE_BED_LEVELING_START_*
 
 
 Boards:
