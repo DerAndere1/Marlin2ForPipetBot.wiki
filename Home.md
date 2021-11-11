@@ -94,6 +94,7 @@ and possibly also values of
 - `HOMING_BUMP_DIVISOR`
 - `HOMING_BACKOFF_POST_MM`
 - `BACKLASH_DISTANCE_MM`
+- `SAFE_BED_LEVELING_START_[X[Y[Z[I[J[K[U[V[W]]]]]]]]]`
 
 For bed-leveling, `NOZZLE_TO_PROBE_OFFSETS` has to be extended with elemets of value 0
 until the number of elements is equal to the value of `LINEAR_AXES`.
