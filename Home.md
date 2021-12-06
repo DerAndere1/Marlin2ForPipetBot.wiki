@@ -4,11 +4,11 @@ Copyright 2018 - 2021 DerAndere
 
 ## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
-Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) on 5th June 2021, so support for up to 6 non-extruder axes will be part of an upcoming release of [official MarlinFirmware/Marlin](https://marlinfw.org/). Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
+Note: Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) on 5th June 2021, so support for up to 6 non-extruder axes and is part of [official MarlinFirmware/Marlin](https://marlinfw.org/). Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
 
-Marlin2ForPipetBot is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
+[Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 It supports up to 9 (nine) non-extruder axes plus tools (extruders / laser / mill / hobby servos / hot wire foam cutters). 
-Axes 4-6 (internal axis ID I, J, K) can be rotational axes (`AXIS*_NAME 'A', 'B' or 'C'`) or secondary linear axes (`AXIS*_NAME 'U', 'V' or 'W'`). Axes 7-9 (internal axis ID U, V, W) can only be secondary linear axes, regardless of their `AXIS*_NAME`. Feedrate interpretation follows specifications for the NIST RS274NGC interpreter - version 3 and its successor, LinuxCNC (default LinuxCNC with `trivkins`). 
+Axes 4-6 (internal axis ID I, J, K) can be rotational axes (`AXIS*_NAME 'A', 'B' or 'C'`) or secondary linear axes (`AXIS*_NAME 'U', 'V' or 'W'`). Axes 7-9 (internal axis ID U, V, W) can only be secondary linear axes (AXIS*_NAME 'U', 'V' or 'W'). Feedrate interpretation follows specifications for the NIST RS274NGC interpreter - version 3 and its successor, LinuxCNC (default LinuxCNC with `trivkins`). 
 
 Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin2ForPipetBot. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently not supported. That would require implementation of a machine-specific kinematic model and commands like Haas G234, FANUC G43.3, or implementation of FANUC Rotational Tool Center Point Control (RTCP) type II (G43.5). Only one kinematic model with more than 3 non-extruder-axes that contribute to tool-positioning is currently available: FOAMCUTTER_XYUV (see below). If you have a different machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.
   
@@ -19,10 +19,11 @@ Volunteers are standing by!
 
 __Not for production use. Use with caution!__
 
-The branch [6axis_dev](https://github.com/DerAndere1/Marlin/tree/6axis_dev) is based on MarlinFirmware/Marlin after the release of version 2.0.9.2 (bugfix-2.0.x from 2021-12-05, https://github.com/DerAndere1/Marlin/commit/d6b332f4c7a79553a41c4a6166f21f802be930c8 or later)
+The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x).
+Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
 Multi-axis-Marlin supports up to six non-extruder axes (`LINEAR_AXES`) plus 
-extruders (e.g. XYZABCE or XYZUVWE). 
+extruders (e.g. XYZABC+E or XYZUVW+E). 
 
 Only a subset of the Marlin G-code dialect is supported:
 
@@ -84,18 +85,17 @@ benefit from endstops and homing). `LINEAR_AXES` > `3` requires definition of
 
 and definition of the respective values of 
 - `DEFAULT_AXIS_STEPS_PER_UNIT`
-- `DEFAULT_MAX_FEEDRATE`,
-`DEFAULT_MAX_ACCELERATION`
+- `DEFAULT_MAX_FEEDRATE`
+- `DEFAULT_MAX_ACCELERATION`
 - `HOMING_FEEDRATE_MM_M`
 - `AXIS_RELATIVE_MODES`
-- `MICROSTEP_MODES`,
-`MANUAL_FEEDRATE`
+- `MICROSTEP_MODES`
+- `MANUAL_FEEDRATE`
 
 and possibly also values of 
 - `HOMING_BUMP_DIVISOR`
 - `HOMING_BACKOFF_POST_MM`
 - `BACKLASH_DISTANCE_MM`
-- `SAFE_BED_LEVELING_START_[X[Y[Z[I[J[K[U[V[W]]]]]]]]]`
 
 For bed-leveling, `NOZZLE_TO_PROBE_OFFSETS` has to be extended with elemets of value 0
 until the number of elements is equal to the value of `LINEAR_AXES`.
@@ -173,11 +173,10 @@ Currently the configs by hobiseven and HendrikJan-5D are the only ones that were
 - EXTRUDERS 2
 - DEBUG_LEVELING
 - DEBUG_PINS
-- [dogm display (possibly not all menus work flawlessly with axes I,J,K,U,V,W)]
+- [dogm display (possibly not all menus work flawlessly with axes I,J,K)]
 - One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
 - AUTO_BED_LEVELING_3POINT
 - AUTO_BED_LEVELING_LINEAR
-- SAFE_BED_LEVELING_START_*
 
 
 Boards:
