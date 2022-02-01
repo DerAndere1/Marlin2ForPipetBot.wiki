@@ -1,6 +1,6 @@
 # Marlin2ForPipetBot firmware
 
-Copyright 2018 - 2021 DerAndere
+Copyright 2018 - 2022 DerAndere
 
 ## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
@@ -27,7 +27,7 @@ extruders (e.g. XYZABC+E or XYZUVW+E).
 
 Only a subset of the Marlin G-code dialect is supported:
 
-- G0, G1, G28, G29, G90, G91, G92, T0, T1 
+- G0, G1, G2, G3, G28, G29, G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
@@ -63,7 +63,7 @@ Important options are:
 Define `FOAMCUTTER_XYUV` kinematics for a hot wire cutter with parallel horizontal axes X, U where the hights
 of the two wire ends are controlled by parallel axes Y, V. Currently only works with `LINEAR_AXES 5`. A dummy 
 pin number can be assigned to pins for the unused Z axis. 
-Leave FOAMCUTTER_XYUV disabled for default behaviour (stepper velocities are calculated using multidimensional linear interpolation over *all* axes).
+Leave FOAMCUTTER_XYUV disabled for default behaviour (stepper velocities are calculated using multidimensional linear interpolation over *all* axes). For host software and CAM software for 4 axis foam cutters, see https://rckeith.co.uk/file-downloads/ and https://www.jedicut.com/en/download/ .
 
 
 ### `LINEAR_AXES`
@@ -217,7 +217,7 @@ The current Marlin dev team consists of:
 
 |Author | Contact | Contribution |
 |-------|---------|--------------|
-| DerAndere | [@DerAndere1](https://github.com/DerAndere1) | main developer of multi-axis support, idea, initial implementation, added EVENT_GCODE_TOOLCHANGE_T0 and EVENT_GCODE_TOOLCHANGE_T1 feature, bugfixes |
+| DerAndere | [@DerAndere1](https://github.com/DerAndere1) | main developer of multi-axis support, idea, initial implementation, added EVENT_GCODE_TOOLCHANGE_T0, EVENT_GCODE_TOOLCHANGE_T1, SAFE_BED_LEVELING_POSITION_X, LCD_SHOW_SECONDARY_AXES, AXIS4_ROTATES features, bugfixes |
 | Gabriel Beraldo | [@GabrielBeraldo](https://github.com/GabrielBeraldo) | hardware debugging, bugfixes yielding first working prototype (make additional axes move, fix EEPROM) |
 | Olivier Briand | [@hobiseven](https://github.com/hobiseven) | testing, added experimental compatibility with different configurations, code review, FOAMCUTTER_XYUV kinematics |
 | Wolverine | [@MohammadSDGHN](https://github.com/MohammadSDGHN) | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
