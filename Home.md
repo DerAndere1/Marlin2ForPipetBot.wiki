@@ -134,6 +134,12 @@ Allowed values: a string containing G-code commands seperated by `\n`, e.g:
 #define EVENT_GCODE_TOOLCHANGE_TO "G28 A\nG28 B\nG1 A0 B5 F100"
 ```
 
+
+### `EVENT_GCODE_TOOLCHANGE_ALWAYS_RUN`
+
+When enabled, G-code sequences defined by options `EVENT_GCODE_TOOLCHANGE_TO` and `EVENT_GCODE_TOOLCHANGE_T1` are not only executed when the machine directly receives tool change commands, but also when tool changes that are initiated indirectly by the firmware during execution of other commands (e.g. during homing or bed leveling). Use with caution!
+
+
 ## Building Multi-axis-Marlin firmware
 
 To build Multi-axis-Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
@@ -142,13 +148,13 @@ The most stable Marlin Firmware with support for up to 6 axes is current [Marlin
 
 The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development: 
 
-- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is the stable release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). It is optimized and preconfigured for the [PipetBot-A8](https://derandere.gitlab.io/pipetbot-a8) by default. Currently it is based on Marlin bugfix-2.0.x from 2021-08-30, [https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94](https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94) or later. 
+- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is the stable release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). It is optimized and preconfigured for the [PipetBot-A8](https://derandere.gitlab.io/pipetbot-a8) by default. Add support for up to nine (9) non-extruder axes to [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin). Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints. The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. Currently it is based on Marlin bugfix-2.0.x from 2021-08-30, [https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94](https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94) or later. 
 
 - [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) branch is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot.
 
 - [6axis_PR1](https://github.com/DerAndere1/Marlin/tree/6axis_PR1) branch was merged into upstream MarlinFirmware/Marlin (pull request https://github.com/MarlinFirmware/Marlin/pull/19112). This branch is now outdated. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-- [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch is used to develop suppport for up to nine (9) non-extruder axes.  Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints. The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. A [pull request to get this merged it into upstream MarlinFirmware/Marlin is open](https://github.com/MarlinFirmware/Marlin/pull/23112). This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0. Pull requests targeting the [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch are welcome.
+- [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch is used to add support for up to nine (9) non-extruder axes to [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin). Internal axis IDs are `X, Y, Z, I, J, K, U, V, W`. These identifiers are used only internally in the firmware to reference joints. The respective `AXIS*_NAME` used in Gcode can be one of `'A', 'B', 'C', 'U', 'V', 'W'`. A [pull request to get this merged it into upstream MarlinFirmware/Marlin is open](https://github.com/MarlinFirmware/Marlin/pull/23112). This branch needs to be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0. Pull requests targeting the [9axis_PR2](https://github.com/DerAndere1/Marlin/tree/9axis_PR2) branch are welcome.
 
 - Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
