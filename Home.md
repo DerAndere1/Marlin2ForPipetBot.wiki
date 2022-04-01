@@ -45,7 +45,17 @@ Default axis names are:
 Marlin uses its own dialect of G-code derived from the language defined ANSI/EIA RS-274-D standard and the [NIST RS274NGC interpreter - version 3](https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3). For G-code syntax supported by [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), see
 https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
 
-Example syntax for movement (G-code G1) for a configuration with `#define NUM_AXES 9`: 
+Example syntax for movement (G-code G1) for a configuration with the following relevant config settings:
+```
+#define NUM_AXES 9
+#define AXIS4_ROTATES
+#define AXIS5_ROTATES
+#define AXIS6_ROTATES
+//#define AXIS7_ROTATES
+//#define AXIS8_ROTATES
+//#define AXIS9_ROTATES
+```
+
 ```
 G1 [Xx.xxxx] [Yy.yyyy] [Zz.zzzz] [Aa.aaaa] [Bb.bbbb] [Cc.cccc] [Uu.uuuu] [Vv.vvvv] [Ww.wwww] [Ee.eeee] [Ff.ffff]
 ```
@@ -54,9 +64,9 @@ Parameters:
 
 X, Y, Z: Position in the cartesian coordinate system consisting of primary linear axes X, Y and Z. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
 
-A, B, C: With `AXIS*_ROTATES` enabled (recommended): Angular position in the pseudo-cartesian coordinate system consisting of rotational axes A, B, and C that are parallel (wrapped around) axes axes X, Y and Z. Unit: angular degrees
+A, B, C: Angular position in the pseudo-cartesian coordinate system consisting of rotational axes A, B, and C that are parallel (wrapped around) axes axes X, Y and Z. Unit: angular degrees
 
-U, V, W: With `AXIS*_ROTATES` disabled (recommended): position in the cartesian coordinate system consisting of secondary linear axes U, V and W that are parallel to axes X, Y and Z. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
+U, V, W: position in the cartesian coordinate system consisting of secondary linear axes U, V and W that are parallel to axes X, Y and Z. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
 
 E: Distance the E stepper should move. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
 
@@ -147,12 +157,12 @@ Axis codes for secondary axes:
 This defines the axis code that is used in G-code commands to 
 reference a specific axis. 
 
-   * 'A' for rotational axis parallel to X (`AXIS4_ROTATES` recommended)
-   * 'B' for rotational axis parallel to Y (`AXIS5_ROTATES` recommended)
-   * 'C' for rotational axis parallel to Z (`AXIS6_ROTATES` recommended)
-   * 'U' for secondary linear axis parallel to X (disabling `AXIS7_ROTATES` recommended)
-   * 'V' for secondary linear axis parallel to Y (disabling `AXIS8_ROTATES` recommended)
-   * 'W' for secondary linear axis parallel to Z (disabling `AXIS9_ROTATES` recommended)
+   * 'A' for rotational axis parallel to X (enabling `AXIS*_ROTATES` for this axis recommended)
+   * 'B' for rotational axis parallel to Y (enabling `AXIS*_ROTATES` for thit axis recommended)
+   * 'C' for rotational axis parallel to Z (enabling `AXIS*_ROTATES` for thit axis recommended)
+   * 'U' for secondary linear axis parallel to X (disabling `AXIS*_ROTATES` for this axis recommended)
+   * 'V' for secondary linear axis parallel to Y (disabling `AXIS*_ROTATES` for this axis recommended)
+   * 'W' for secondary linear axis parallel to Z (disabling `AXIS*_ROTATES` for this axis recommended)
 
 Regardless of the settings, firmware-internal axis identifiers are
 I (AXIS4), J (AXIS5), K (AXIS6), U (AXIS7), V (AXIS8), W (AXIS9).
