@@ -27,7 +27,7 @@ extruders (e.g. XYZABC+E or XYZUVW+E).
 
 Only a subset of the Marlin G-code dialect is supported with more than 3 :
 
-- G0, G1, G2, G3, G28, G29, G90, G91, G92, T0, T1 
+- G0, G1, G2, G3, G28, G29 (only if secondary axes stay in neutral position), G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
@@ -245,8 +245,9 @@ Multi-axis support for Marlin firmware is developed by:
     Wolverine [@MohammadSDGHN] - Undisclosed 
     bilsef [@bilsef] - Undisclosed 
     FNeo31 [@FNeo31] - Undisclosed
-    Scott Lahteine [@thinkyhead] - USA
     HendrikJan-5D [@HendrikJan-5D] - Undisclosed
+    Paloky [@paloky] - Undisclosed
+    Scott Lahteine [@thinkyhead] - USA
 
 Multi-axis-Marlin firmware is based on [Marlin firmware](https://github.com/MarlinFirmware/Marlin).
 
