@@ -22,7 +22,7 @@ __Not for production use. Use with caution!__
 The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x).
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
-Marlin supports up to nine (since Marlin 2.0.10) non-extruder axes as defined by option `NUM_AXES` (since Marlin 2.0.10, previously `LINEAR_AXES`) plus 
+Marlin supports up to nine non-extruder axes as defined by option `NUM_AXES` (since Marlin 2.0.10, previously `LINEAR_AXES`) plus 
 extruders (e.g. XYZABC+E or XYZUVW+E).
 
 Only a subset of the Marlin G-code dialect is supported with more than 3 :
