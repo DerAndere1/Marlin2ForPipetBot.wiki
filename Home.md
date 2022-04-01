@@ -60,14 +60,15 @@ U, V, W: With `AXIS*_ROTATES` disabled (recommended): position in the cartesian 
 
 E: Distance the E stepper should move. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
 
-F: Feedrate as defined by LinuxCNC (successor of NIST RS274NGC interpreter - version 3):
+F: Feedrate. Three modes for feedrate interpretation are possible. By default, feedrate is interpreted [as specified by LinuxCNC](https://linuxcnc.org/docs/html/gcode/machining-center.html#sub:feed-rate) (successor of NIST RS274NGC interpreter - version 3) in its default state ([trivial kinematics](https://linuxcnc.org/docs/2.8/html/motion/kinematics.html), [G97 RPM mode ("CANON_XYZ" feed reference mode)](https://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g96-g97), [G94 Units-Per-Minute mode](https://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g93-g94-g95)). The alternative feedrate interpretation modes can be enabled for machines where no distinction between primary axes (XYZ) and secondary axes is possible.
 
-- For motion involving one or more of the X, Y, and Z axes (with or without motion of other axes), the feed rate means length units per minute along the programmed XYZ path, as if the other axes were not moving.
-- For motion of one or more of the secondary linear axes (axis names 'U', 'V', or 'W') with the X, Y , and Z axes not moving (with or without motion of rotational axes), the feed rate means length units per minute along the programmed UVW path (using the usual Euclidean metric in the UVW coordinate system), as if the rotational axes were not moving.
-- For motion of one or more of the rotational axes (axis names 'A', 'B' or 'C') with linear axes not moving, the rate is applied as follows. Let dA, dB, and dC be the angles in degrees through which the A, B, and C axes, respectively, must move. Let D = sqrt((dA)^2 + (dB)^2 + (dC)^2). Conceptually, D is a measure of total angular motion, using the usual Euclidean metric. Let T = sqrt((dA)^2 + (dB)^2 + (dC)^2) / F be the amount of time required to move through D degrees at the current feed rate in degrees per minute. The rotational axes should be moved in coordinated linear motion so that the elapsed time from the start to the end of the motion is T plus any time required for acceleration or deceleration.
+- default:
 
-Other feedrate interpretation modes can be enabled for machines where no distinction between primary axes (XYZ) and secondary axes is possible:
-- `ARTICULATED_ROBOT_ARM` (see below) is for articulated robots, or for compatibility with other firmware ([gblHAL/grblHAL](https://github.com/grblHAL/core), RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). When this option is defined, all axes are used as feed reference. This means that in all cases all axes are moved in coordinated linear motion so that the time (in minutes) required for the move is T = sqrt((dA)^2 + (dB)^2 + (dC)^2 + (dU)^2 + (dV)^2 + (dW)^2) / F plus any time for acceleration or deceleration.
+  - For motion involving one or more of the X, Y, and Z axes (with or without motion of other axes), the feed rate means length units per minute along the programmed XYZ path, as if the other axes were not moving.
+  - For motion of one or more of the secondary linear axes (axis names 'U', 'V', or 'W') with the X, Y , and Z axes not moving (with or without motion of rotational axes), the feed rate means length units per minute along the programmed UVW path (using the usual Euclidean metric in the UVW coordinate system), as if the rotational axes were not moving.
+  - For motion of one or more of the rotational axes (axis names 'A', 'B' or 'C') with linear axes not moving, the rate is applied as follows. Let dA, dB, and dC be the angles in degrees through which the A, B, and C axes, respectively, must move. Let D = sqrt((dA)^2 + (dB)^2 + (dC)^2). Conceptually, D is a measure of total angular motion, using the usual Euclidean metric. Let T = sqrt((dA)^2 + (dB)^2 + (dC)^2) / F be the amount of time required to move through D degrees at the current feed rate in degrees per minute. The rotational axes should be moved in coordinated linear motion so that the elapsed time from the start to the end of the motion is T plus any time required for acceleration or deceleration.
+
+- `ARTICULATED_ROBOT_ARM` (see below) is for articulated robots, or for compatibility with other firmware ([gblHAL/grblHAL](https://github.com/grblHAL/core), [RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). When this option is defined, all axes are used as feed reference. This means that in all cases all axes are moved in coordinated linear motion so that the time (in minutes) required for the move is T = sqrt((dA)^2 + (dB)^2 + (dC)^2 + (dU)^2 + (dV)^2 + (dW)^2) / F plus any time for acceleration or deceleration.
 - `FOAMCUTTER_XYUV`(see below) is for foam cutters. When this option is defined, all axes are moved in coordinated linear motion so that the time (in minutes) required for the move is T = sqrt(_MIN((dX)^2 + (dY)^2, (dU)^2 + (dV)^2)) / F plus any time for acceleration or deceleration.
 
 ## Configuration
@@ -81,11 +82,12 @@ to:
 
 Important options are:
 
-`ARTICULATED_ROBOT_ARM`
 
-Define `ARTICULATED_ROBOT_ARM` to enable feedrate interpretation mode suitable for articulated robots and for compatibility with other firmware ([gblHAL/grblHAL](https://github.com/grblHAL/core), RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). Leave `ARTICULATED_ROBOT_ARM` disabled for default behaviour (see section "G-code syntax"). Host software to control a robot arm can be found at https://github.com/MarginallyClever/Robot-Overlord-App (Requires configuration of kinematic parameters in the host software or implementation of inverse kinematics in Marlin).
+### `ARTICULATED_ROBOT_ARM`
+
+Define `ARTICULATED_ROBOT_ARM` to enable feedrate interpretation mode suitable for articulated robots and for compatibility with other firmware ([gblHAL/grblHAL](https://github.com/grblHAL/core), RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). Leave `ARTICULATED_ROBOT_ARM` disabled for default behaviour (see section "G-code syntax"). 
 Currently it is recommended to disable `AXIS*_ROTATES` for all axes and to disable `INCH_MODE_SUPPORT` for articulated robots.
-
+Host software to control a robot arm can be found at https://github.com/MarginallyClever/Robot-Overlord-App (Requires configuration of kinematic parameters in the host software or implementation of inverse kinematics in Marlin).
 
 ### `FOAMCUTTER_XYUV`
 
