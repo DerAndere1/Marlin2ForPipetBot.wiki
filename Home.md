@@ -109,7 +109,7 @@ Leave FOAMCUTTER_XYUV disabled for default behaviour (see section "G-code syntax
 
 ### `NUM_AXES`
 
-`LINEAR_AXES` (since Marlin 2.0.10)
+`NUM_AXES` (since Marlin 2.0.10)
 The number of axes that are not used for extruders (axes that
 benefit from endstops and homing). `NUM_AXES` > `3` requires definition of
 - `I[, J [, K [, U [, V [, W]]]]]_STEP_PIN`
