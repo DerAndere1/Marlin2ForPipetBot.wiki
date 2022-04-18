@@ -291,7 +291,7 @@ The current Marlin dev team consists of:
 | bilsef | [@bilsef](https://github.com/bilsef) | testing, code review, bugfixes (fix movement of additional axes, fix types.h, fix EEPROM)|
 | FNeo31 | [@FNeo31](https://github.com/FNeo31) | added experimental drilling cyles (G81, G82, G83) |
 | HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 9 axis prototype |
-| Paloky | [@paloky](https://github.com/paloky) | Initial extension of multi-axis support to 8 axes |
+| Paloky | [@paloky](https://github.com/paloky) | Initial extension of multi-axis support from 6 to 8 axes |
 | Scott Lahteine | [@thinkyhead](https://github.com/thinkyhead) | code review, refactoring | 
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware |
 
