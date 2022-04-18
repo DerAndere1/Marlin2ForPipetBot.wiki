@@ -78,7 +78,7 @@ U, V, W: position in the cartesian coordinate system consisting of secondary lin
 
 E: Distance the E stepper should move. Unit: mm (after G-code G21) or imperial inch (after G-code G20)
 
-F: Feedrate. Three modes for feedrate interpretation are possible. By default, feedrate is interpreted [as specified by LinuxCNC](https://linuxcnc.org/docs/html/gcode/machining-center.html#sub:feed-rate) (successor of NIST RS274NGC interpreter - version 3) in its default state ([trivial kinematics](https://linuxcnc.org/docs/2.8/html/motion/kinematics.html), [G97 RPM mode ("CANON_XYZ" feed reference mode)](https://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g96-g97), [G94 Units-Per-Minute mode](https://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g93-g94-g95)). The alternative feedrate interpretation modes can be enabled for machines where no distinction between primary axes (XYZ) and secondary axes is possible.
+F: Feedrate. Three modes for feedrate interpretation are possible. By default, feedrate is interpreted [as specified by LinuxCNC](https://linuxcnc.org/docs/html/gcode/machining-center.html#sub:feed-rate) (successor of NIST RS274NGC interpreter - version 3) in its default state ([trivial kinematics](https://linuxcnc.org/docs/2.8/html/motion/kinematics.html), "CANON_XYZ" feed reference mode, [G94 Units-Per-Minute mode](https://linuxcnc.org/docs/html/gcode/g-code.html#gcode:g93-g94-g95)). The alternative feedrate interpretation modes can be enabled for machines where no distinction between primary axes (XYZ) and secondary axes is possible.
 
 - default:
 
