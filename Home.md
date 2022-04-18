@@ -152,7 +152,7 @@ until the number of elements is equal to the value of `NUM_AXES`.
 Allowed values: [3, 4, 5, 6, 7, 8, 9]
 
 
-### AXIS4_ROTATES
+### `AXIS4_ROTATES`
 
 `AXIS4_ROTATES`, `AXIS5_ROTATES`, `AXIS6_ROTATES`, `AXIS7_ROTATES`, `AXIS8_ROTATES`, `AXIS9_ROTATES`: 
 If enabled, the corresponding axis is a rotational axis for which positions are specified in angular degrees. For moves involving only rotational axes, feedrate is interpreted in angular degrees.
