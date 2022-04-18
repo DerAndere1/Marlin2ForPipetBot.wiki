@@ -38,7 +38,9 @@ Default axis names are:
 |            4|X, Y, Z, A, E       |
 |            5|X, Y, Z, A, B, E    |
 |            6|X, Y, Z, A, B, C, E |
-
+|            7|X, Y, Z, A, B, C, U, E       |
+|            8|X, Y, Z, A, B, C, U, V, E    |
+|            9|X, Y, Z, A, B, C, U, V, W, E |
 
 ## G-code syntax
 
@@ -48,11 +50,17 @@ https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
 Example syntax for movement (G-code G1) for a configuration with the following relevant config settings:
 ```
 #define NUM_AXES 9
+#define AXIS4_NAME 'A'
 #define AXIS4_ROTATES
+#define AXIS4_NAME 'B'
 #define AXIS5_ROTATES
+#define AXIS6_NAME 'C'
 #define AXIS6_ROTATES
+#define AXIS7_NAME 'U'
 //#define AXIS7_ROTATES
+#define AXIS8_NAME 'V'
 //#define AXIS8_ROTATES
+#define AXIS9_NAME 'W'
 //#define AXIS9_ROTATES
 ```
 
