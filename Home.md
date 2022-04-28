@@ -23,24 +23,26 @@ The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.0.
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
 Marlin supports up to nine non-extruder axes as defined by option `NUM_AXES` (since Marlin 2.0.10, previously `LINEAR_AXES`) plus 
-extruders (e.g. XYZABC+E or XYZUVW+E).
+extruders (XYZABCUVW+E).
 
-Only a subset of the Marlin G-code dialect is supported with more than 3 :
+Only a subset of the Marlin G-code dialect is supported with `NUM_AXES` greater than `3` :
 
 - G0, G1, G2, G3, G28, G29 (only if secondary axes stay in neutral position), G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
 
-| NUM_AXES | Default axis codes |
-|-------------|--------------------|
-|            3|X, Y, Z, E          |
-|            4|X, Y, Z, A, E       |
-|            5|X, Y, Z, A, B, E    |
-|            6|X, Y, Z, A, B, C, E |
-|            7|X, Y, Z, A, B, C, U, E       |
-|            8|X, Y, Z, A, B, C, U, V, E    |
-|            9|X, Y, Z, A, B, C, U, V, W, E |
+| NUM_AXES | Default axis codes          |
+|----------|-----------------------------|
+|         3|X, Y, Z, E                   |
+|         4|X, Y, Z, A, E                |
+|         5|X, Y, Z, A, B, E             |
+|         6|X, Y, Z, A, B, C, E          |
+|         7|X, Y, Z, A, B, C, U, E       |
+|         8|X, Y, Z, A, B, C, U, V, E    |
+|         9|X, Y, Z, A, B, C, U, V, W, E |
+
+In the firmware, each axis is mapped to a joint (stepper driver) according to setting `NUM_AXES` and `AXISn_NAME`. Internally, joints are sequentially given the identifiers X, Y, Z, I, J, K, U, V, W.
 
 ## G-code syntax
 
@@ -172,7 +174,7 @@ reference a specific axis.
    * 'V' for secondary linear axis parallel to Y (disabling `AXIS*_ROTATES` for this axis recommended)
    * 'W' for secondary linear axis parallel to Z (disabling `AXIS*_ROTATES` for this axis recommended)
 
-Regardless of the settings, firmware-internal axis identifiers are
+Note: Internally, each user-facing axis is sequentially mapped to joints ("firmware-internal axes"). Firmware-internal joint identifiers are
 I (AXIS4), J (AXIS5), K (AXIS6), U (AXIS7), V (AXIS8), W (AXIS9).
 
 Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
