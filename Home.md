@@ -22,27 +22,29 @@ __Not for production use. Use with caution!__
 The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x).
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
-Marlin supports up to nine non-extruder axes as defined by option `NUM_AXES` (since Marlin 2.0.10, previously `LINEAR_AXES`) plus 
-extruders (XYZABCUVW+E).
+Marlin supports up to nine non-extruder axes plus extruders (XYZABCUVW+E).
 
-Only a subset of the Marlin G-code dialect is supported with `NUM_AXES` greater than `3` :
+Only a subset of the Marlin G-code dialect is supported with more than 3 non-extruder axes :
 
 - G0, G1, G2, G3, G28, G29 (only if secondary axes stay in neutral position), G90, G91, G92, T0, T1 
 - M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
 
 Default axis names are:
 
-| NUM_AXES | Default axis codes          |
-|----------|-----------------------------|
-|         3|X, Y, Z, E                   |
-|         4|X, Y, Z, A, E                |
-|         5|X, Y, Z, A, B, E             |
-|         6|X, Y, Z, A, B, C, E          |
-|         7|X, Y, Z, A, B, C, U, E       |
-|         8|X, Y, Z, A, B, C, U, V, E    |
-|         9|X, Y, Z, A, B, C, U, V, W, E |
+| Joint number | Joint ID | Default axis name |
+|--------------|----------|-------------------|
+|             1|     X    |         X         |
+|             2|     Y    |         Y         |
+|             3|     Z    |         Z         |
+|             4|     I    |         A         |
+|             5|     J    |         B         |
+|             6|     K    |         C         |
+|             7|     U    |         U         |
+|             8|     V    |         V         |
+|             9|     W    |         W         |
+|            E0|    E0    |         E         |
 
-In the firmware, each axis is mapped to a joint (stepper driver) according to setting `NUM_AXES` and `AXISn_NAME`. Internally, joints have the identifiers X, Y, Z, I, J, K, U, V, W (in sequence).
+In the firmware, each axis is mapped to a joint (stepper driver) according to setting `*_DRIVER_TYPE` and `AXISn_NAME`. Internally, joints have the identifiers X, Y, Z, I, J, K, U, V, W (in sequence).
 
 ## G-code syntax
 
@@ -51,7 +53,17 @@ https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
 
 Example syntax for movement (G-code G1) for a configuration with the following relevant config settings:
 ```
-#define NUM_AXES 9
+#define X_DRIVER_TYPE A4988
+#define Y_DRIVER_TYPE A4988
+#define Z_DRIVER_TYPE A4988
+#define I_DRIVER_TYPE A4988
+#define J_DRIVER_TYPE A4988
+#define K_DRIVER_TYPE A4988
+#define U_DRIVER_TYPE A4988
+#define V_DRIVER_TYPE A4988
+#define W_DRIVER_TYPE A4988
+#define E0_DRIVER_TYPE A4988
+//#define E1_DRIVER_TYPE A4988
 #define AXIS4_NAME 'A'
 #define AXIS4_ROTATES
 #define AXIS4_NAME 'B'
@@ -93,12 +105,12 @@ Parameters:
 
 ## Configuration
 
-Configuration is done by editing the file Marlin/Configuration.h. E.g. change
-`#define NUM_AXES 3`
+Configuration is done by editing the file Marlin/Configuration.h. E.g. to enable the opion I_DRIVER_TYPE, change
+`//#define I_DRIVER_TYPE A4988`
 
 to: 
 
-`#define NUM_AXES 4`
+`#define I_DRIVER_TYPE A4988`
 
 Important options are:
 
@@ -112,16 +124,14 @@ Host software to control a robot arm can be found at https://github.com/Marginal
 ### `FOAMCUTTER_XYUV`
 
 Define `FOAMCUTTER_XYUV` to optimize for a hot wire cutter with parallel horizontal axes X, U where the hights
-of the two wire ends are controlled by parallel axes Y, V. Currently only works with `NUM_AXES 5`. A dummy 
-pin number can be assigned to pins for the unused Z axis. 
+of the two wire ends are controlled by parallel axes Y, V. Currently only works with drivers up to (and including) `J_DRIVER_TYPE` defined. A dummy 
+pin number can be assigned to pins for the unused Z axis. Usually, axis names should be `#define AXIS4_NAME 'U'`, `//#define AXIS4_ROTATES`, `#define AXIS5_NAME 'V'`, `//#define AXIS5_ROTATES`.
 Leave FOAMCUTTER_XYUV disabled for default behaviour (see section "G-code syntax"). Host software and CAM software for 4 axis foam cutters can be found at https://rckeith.co.uk/file-downloads/ and https://www.jedicut.com/en/download/ . Simple python libraries to generate G-code for 4 axis foam cutters can be found at https://github.com/jasonhamilton/hotwing-core and https://github.com/LinuxCNC/simple-gcode-generators/tree/master/airfoil.
 
 
-### `NUM_AXES`
+### `X_DRIVER_TYPE`
 
-`NUM_AXES` (since Marlin 2.0.10)
-The number of axes that are not used for extruders (axes that
-benefit from endstops and homing). `NUM_AXES` > `3` requires definition of
+`X_DRIVER_TYPE`, `Y_DRIVER_TYPE`, `Z_DRIVER_TYPE`, `I_DRIVER_TYPE`, `J_DRIVER_TYPE`, `K_DRIVER_TYPE`, `U_DRIVER_TYPE`, `V_DRIVER_TYPE`, `W_DRIVER_TYPE`. Each enabled option in this sequence adds an axis. Each additional axis requires all previous axes in this sequence XYZIJKUVW to be enabled. Each axis also requires corresponding definitions of the following options:
 - `I[, J [, K [, U [, V [, W]]]]]_STEP_PIN`
 - `I[, J [, K [, U [, V [, W]]]]]_ENABLE_PIN` 
 - `I[, J [, K [, U [, V [, W]]]]]_DIR_PIN`
@@ -149,9 +159,9 @@ and possibly also values of
 - `BACKLASH_DISTANCE_MM`
 
 For bed-leveling, `NOZZLE_TO_PROBE_OFFSETS` has to be extended with elements of value 0
-until the number of elements is equal to the value of `NUM_AXES`.
+until the number of elements is equal to number of non-extruder axes.
 
-Allowed values: [3, 4, 5, 6, 7, 8, 9]
+Allowed values: [A4988, ...]
 
 
 ### `AXIS4_ROTATES`
@@ -199,8 +209,11 @@ When enabled, G-code sequences defined by options `EVENT_GCODE_TOOLCHANGE_TO` an
 
 ### `LINEAR_AXES`
 
-Deprecated since Marlin 2.0.10. Use `NUM_AXES` instead (see above).
+Deprecated since Marlin 2.0.10. See `X_DRIVER_TYPE`.
 
+### `NUM_AXES`
+
+Deprecated since Marlin 2.0.10. See `X_DRIVER_TYPE`.
 
 ## Building Multi-axis-Marlin firmware
 
@@ -229,13 +242,15 @@ Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAnder
 - *_DRIVER_TYPE TMC5160
 - *_DRIVER_TYPE TMC2226
 - *_DRIVER_TYPE TMC2209
-- NUM_AXES 3
-- NUM_AXES 4
-- NUM_AXES 5
-- NUM_AXES 6
-- NUM_AXES 7
-- NUM_AXES 8
-- NUM_AXES 9
+- X_DRIVER_TYPE A4988
+- Y_DRIVER_TYPE A4988
+- Z_DRIVER_TYPE A4988
+- I_DRIVER_TYPE A4988
+- J_DRIVER_TYPE A4988
+- K_DRIVER_TYPE A4988
+- U_DRIVER_TYPE A4988
+- V_DRIVER_TYPE A4988
+- W_DRIVER_TYPE A4988
 - EXTRUDERS 0
 - EXTRUDERS 1
 - EXTRUDERS 2
