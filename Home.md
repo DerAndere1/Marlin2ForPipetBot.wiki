@@ -49,7 +49,7 @@ In the firmware, each axis is mapped to a joint (stepper driver) according to se
 ## G-code syntax
 
 Marlin uses its own dialect of G-code derived from the language defined ANSI/EIA RS-274-D standard and the [NIST RS274NGC interpreter - version 3](https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3). For G-code syntax supported by [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), see
-https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
+https://github.com/DerAndere1/MarlinDocumentation/tree/9axis_update/_gcode
 
 Example syntax for movement (G-code G1) for a configuration with the following relevant config settings:
 ```
