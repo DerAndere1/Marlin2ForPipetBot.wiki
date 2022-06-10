@@ -106,11 +106,14 @@ Parameters:
 ## Configuration
 
 Configuration is done by editing the file Marlin/Configuration.h. E.g. to enable the opion I_DRIVER_TYPE, change
-`//#define I_DRIVER_TYPE A4988`
+```
+//#define I_DRIVER_TYPE A4988
+```
 
 to: 
-
+```
 `#define I_DRIVER_TYPE A4988`
+```
 
 Important options are:
 
@@ -178,8 +181,8 @@ This defines the axis code that is used in G-code commands to
 reference a specific axis. 
 
    * 'A' for rotational axis parallel to X (enabling `AXIS*_ROTATES` for this axis recommended)
-   * 'B' for rotational axis parallel to Y (enabling `AXIS*_ROTATES` for thit axis recommended)
-   * 'C' for rotational axis parallel to Z (enabling `AXIS*_ROTATES` for thit axis recommended)
+   * 'B' for rotational axis parallel to Y (enabling `AXIS*_ROTATES` for this axis recommended)
+   * 'C' for rotational axis parallel to Z (enabling `AXIS*_ROTATES` for this axis recommended)
    * 'U' for secondary linear axis parallel to X (disabling `AXIS*_ROTATES` for this axis recommended)
    * 'V' for secondary linear axis parallel to Y (disabling `AXIS*_ROTATES` for this axis recommended)
    * 'W' for secondary linear axis parallel to Z (disabling `AXIS*_ROTATES` for this axis recommended)
@@ -209,21 +212,21 @@ When enabled, G-code sequences defined by options `EVENT_GCODE_TOOLCHANGE_TO` an
 
 ### `LINEAR_AXES`
 
-Deprecated since Marlin 2.0.10. See `X_DRIVER_TYPE`.
+Deprecated since Marlin 2.1.0. See `X_DRIVER_TYPE`.
 
 ### `NUM_AXES`
 
-Deprecated since Marlin 2.0.10. See `X_DRIVER_TYPE`.
+Deprecated since Marlin 2.1.0. See `X_DRIVER_TYPE`.
 
 ## Building Multi-axis-Marlin firmware
 
 To build Multi-axis-Marlin firmware you'll need [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). The MarlinFirmware team has posted detailed instructions on [Building Marlin with PlatformIO](https://marlinfw.org/docs/basics/install_platformio.html).
 
-The most stable Marlin Firmware with support for up to 6 axes is current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin). All contributions that are not specific to pipetting robots should be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0 and a pull requests targeting https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x should be prepared.
+The most stable Marlin Firmware with support for up to 6 axes is current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin). All contributions that are not specific to pipetting robots should be rebased onto https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x and a pull requests targeting https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x should be prepared.
 
 The different branches in the git repository https://github.com/DerAndere1/Marlin reflect different stages of development: 
 
-- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is the stable release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). It is optimized and preconfigured for the [PipetBot-A8](https://derandere.gitlab.io/pipetbot-a8) by default. Currently it is based on Marlin bugfix-2.0.x from 2021-08-30, [https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94](https://github.com/MarlinFirmware/Marlin/commit/90cd1ca68d3f4f5ede56cbea4913f06ca4782a94) or later. 
+- [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) branch is the stable release branch for [tagged releases of Marlin2ForPipetBot firmware](https://github.com/DerAndere1/Marlin/tags). It is optimized and preconfigured for the [PipetBot-A8](https://derandere.gitlab.io/pipetbot-a8) by default. Currently it is based on MarlinFirmware/Marlin bugfix-2.1.x from 2022-06-07, https://github.com/MarlinFirmware/Marlin/tree/3e9fb34892e85bc4069acf5baddbf12d6cd47789 or later. 
 
 - [Marlin2ForPipetBot_dev](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot_dev) branch is used to develop and test bugfixes for Marlin2ForPipetBot. After successful testing, it will be merged into Marlin2ForPipetBot.
 
@@ -258,8 +261,8 @@ Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAnder
 - DEBUG_PINS
 - [dogm display (possibly not all menus work flawlessly with axes I,J,K,U,V,W)]
 - One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
-- AUTO_BED_LEVELING_3POINT
-- AUTO_BED_LEVELING_LINEAR
+- AUTO_BED_LEVELING_3POINT (only while bed is oriented horizontally and tool is oriented vertically)
+- AUTO_BED_LEVELING_LINEAR (only while bed is oriented horizontally and tool is oriented vertically)
 
 
 Boards:
@@ -301,14 +304,15 @@ The current Marlin dev team consists of:
 
 |Author | Contact | Contribution |
 |-------|---------|--------------|
-| DerAndere | [@DerAndere1](https://github.com/DerAndere1) | main developer of multi-axis support, idea, initial implementation, added EVENT_GCODE_TOOLCHANGE_T0, EVENT_GCODE_TOOLCHANGE_T1, SAFE_BED_LEVELING_POSITION_X, AXIS4_ROTATES, FOAMCUTTER_XYUV, ARTICULATED_ROBOT_ARM features, bugfixes |
+| DerAndere | [@DerAndere1](https://github.com/DerAndere1) | main developer of multi-axis support, idea, initial implementation, added EVENT_GCODE_TOOLCHANGE_T0, EVENT_GCODE_TOOLCHANGE_T1, SAFE_BED_LEVELING_POSITION_X, AXIS4_ROTATES, FOAMCUTTER_XYUV, ARTICULATED_ROBOT_ARM, QUICK_HOME_ALL_NON_Z_AXES, LCD_SHOW_SECONDARY_AXES features, bugfixes |
 | Gabriel Beraldo | [@GabrielBeraldo](https://github.com/GabrielBeraldo) | hardware debugging, bugfixes yielding first working prototype (make additional axes move, fix EEPROM) |
-| Olivier Briand | [@hobiseven](https://github.com/hobiseven) | testing, added experimental compatibility with different configurations, code review, FOAMCUTTER_XYUV kinematics |
+| Olivier Briand | [@hobiseven](https://github.com/hobiseven) | testing, added experimental compatibility with different configurations, code review, `FOAMCUTTER_XYUV` feed rate interpretation mode |
 | Wolverine | [@MohammadSDGHN](https://github.com/MohammadSDGHN) | added experimental compatibility with different configurations (BigTreeTech SKR Pro 1.1, Trinamic TMC drivers, StealthChop, sensorless homing) |
 | bilsef | [@bilsef](https://github.com/bilsef) | testing, code review, bugfixes (fix movement of additional axes, fix types.h, fix EEPROM)|
 | FNeo31 | [@FNeo31](https://github.com/FNeo31) | added experimental drilling cyles (G81, G82, G83) |
-| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 9 axis prototype |
+| HendrikJan-5D | [@HendrikJan-5D](https://github.com/HendrikJan-5D) | testing bed leveling and Trinamic TMC, bugfixes yielding first working 9 axis printer prototype |
 | Paloky | [@paloky](https://github.com/paloky) | Initial extension of multi-axis support from 6 to 8 axes |
+| Keith | [@rcKeith](https://github.com/rcKeith) | Testing of `FOAMCUTTER_XYUV` and `LCD_SHOW_SECONDARY_AXES` |
 | Scott Lahteine | [@thinkyhead](https://github.com/thinkyhead) | code review, refactoring | 
 | MarlinFirmware | [@MarlinFirmware](https://github.com/MarlinFirmware/Marlin) | Marlin 3D Printer firmware |
 
