@@ -112,7 +112,7 @@ Configuration is done by editing the file Marlin/Configuration.h. E.g. to enable
 
 to: 
 ```
-`#define I_DRIVER_TYPE A4988`
+#define I_DRIVER_TYPE A4988
 ```
 
 Important options are:
@@ -238,7 +238,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 ## Supported Configuration options:
 
-Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAndere are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. Experienced useres are encouraged to experiment with other config settings and report at https://github.com/DerAndere1/Marlin/issues if something works or not. All at your own risk - be ready to push the emergency stop button at any time.
+Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAndere are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. Experienced users are encouraged to experiment with other config settings and report at https://github.com/DerAndere1/Marlin/issues if something works or not. All at your own risk - be ready to push the emergency stop button at any time.
 
 - *_DRIVER_TYPE A4988
 - *_DRIVER_TYPE DRV8825
@@ -261,8 +261,8 @@ Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAnder
 - DEBUG_PINS
 - [dogm display (possibly not all menus work flawlessly with axes I,J,K,U,V,W)]
 - One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
-- AUTO_BED_LEVELING_3POINT (only while bed is oriented horizontally and tool is oriented vertically)
-- AUTO_BED_LEVELING_LINEAR (only while bed is oriented horizontally and tool is oriented vertically)
+- [AUTO_BED_LEVELING_3POINT (bed leveling must be disabled while bed is not oriented horizontally or while tool is not oriented vertically)]
+- [AUTO_BED_LEVELING_LINEAR (bed leveling must be disabled while bed is not oriented horizontally or while tool is not oriented vertically)]
 
 
 Boards:
