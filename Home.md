@@ -4,11 +4,11 @@ Copyright 2018 - 2022 DerAndere
 
 ## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
-Note: Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x) in two steps on 5th June 2021 and on 1st April 2022, so support for up to 9 non-extruder axes is part of [official MarlinFirmware/Marlin](https://marlinfw.org/). 
+Note: Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x) in two steps on 5th June 2021 and on 1st April 2022, so support for up to 9 non-extruder axes is part of [official MarlinFirmware/Marlin](https://marlinfw.org/). 
 
-Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin2ForPipetBot. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently not supported. That would require implementation of a machine-specific kinematic model and commands like Haas G234, FANUC G43.3, or implementation of FANUC Rotational Tool Center Point Control (RTCP) type II (G43.5). If you have a machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.
+Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently not supported. That would require implementation of a machine-specific kinematic model and commands like Haas G234, FANUC G43.3, or implementation of FANUC Rotational Tool Center Point Control (RTCP) type II (G43.5). If you have a machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.
 
-Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.0.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), whenever possible.
+Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.1.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), whenever possible.
 
 [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 
@@ -19,7 +19,7 @@ Volunteers are standing by!
 
 __Not for production use. Use with caution!__
 
-The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x).
+The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x).
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
 Marlin supports up to nine non-extruder axes plus extruders (XYZABCUVW+E).
@@ -48,7 +48,7 @@ In the firmware, each axis is mapped to a joint (stepper driver) according to se
 
 ## G-code syntax
 
-Marlin uses its own dialect of G-code derived from the language defined ANSI/EIA RS-274-D standard and the [NIST RS274NGC interpreter - version 3](https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3). For G-code syntax supported by [upstream MarlinFirmware/Marlin bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x), see
+Marlin uses its own dialect of G-code derived from the language defined ANSI/EIA RS-274-D standard and the [NIST RS274NGC interpreter - version 3](https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3). For G-code syntax supported by [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), see
 https://github.com/DerAndere1/MarlinDocumentation/tree/master/_gcode
 
 Example syntax for movement (G-code G1) for a configuration with the following relevant config settings:
