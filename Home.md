@@ -238,7 +238,7 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 ## Supported Configuration options:
 
-Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAndere are the only ones that were tested. Below I list Individual features that may work (although not all combinations). All other config settings currently should be treated as not supported yet. Experienced users are encouraged to experiment with other config settings and report at https://github.com/DerAndere1/Marlin/issues if something works or not. All at your own risk - be ready to push the emergency stop button at any time.
+Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAndere are the only ones that were tested. Below is a list of features that were tested at some point and worked individually (although not in all combinations):
 
 - *_DRIVER_TYPE A4988
 - *_DRIVER_TYPE DRV8825
@@ -274,6 +274,31 @@ Boards:
 - Teensy 3.6
 - BTT GTR V1.0 with M5 V1.0 board
 
+
+## Using Multi-axis-Marlin
+
+### Multiple syringe pumps, outlets positioned by axes XYZ (Similar to "Multi-Material-Unit" extruder configuration)
+
+Let outlet positioning in space be controlled by axes XYZ. Let pumps be driven by axes U, V, each transfering a different substance.
+Assume that you want to dispense different amounts of different substances at different feedrates at overlapping timepoints.
+The G-code generator / CAM software needs capabilty of internal volume tracking. Then one would calculate the moves required for dispensing certain amounts of liquid in the G-code generator. The G-code generator splits the dispension up into individual G1 commands, whenever the number of simultaneously moving axes or the speed of any axis has to change. 
+Lets say you want to dispense in total 110mL liquid from pump U and in total 150 mL of liquid from pump V at different (overlapping) timepoints and with different feedrates. The G-code generator / CAM software has to split this up into the following steps, e.g.:
+1. Dispense 100 mL U over 1 minute (requires speed: U 100mm/min)
+2. Dispense 10 mL U and 20 mL V  over 1 minute (requires speeds: U 10 mm/min, V 20 mm/min)
+3. Dispense 30 mL V at same speed (required speed: V 20 mm/min)
+4. Dispense 100 mL V at 200 mL/min (required speed: V 200 mm/min)
+
+For this example the G-code generator / CAM software needs to generate the following G-code script:
+```
+M203 U100 ;           set max speed U 100 mm/min
+G1 U100 F99999 ;      try to move U at 99999 mm/min (Any high feedrate would work). will be limited by M203 max feedrate setting
+M203 U10 V20  ;       set max speed U 10 mm/min, V 20 mm/min
+G1 U10 V20 F99999 ;   try to move U, V at 99999 mm/min. will be limited to 10 and 20 mm/min by M203
+M295 V20 ;            set max speed U 20 mm/min
+G1 V30 F99999 ;       try to move U, V at 99999 mm/min. will be limited to 20 mm/min by M203
+M203 V200 ;           set max speed V 200 mm/min
+G1 V100 F99999 ;      try to move V at 99999 mm/min. will be limited to 200 mm/min by M203
+```
 
 ## Credits
 
