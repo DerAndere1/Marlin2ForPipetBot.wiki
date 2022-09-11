@@ -304,7 +304,7 @@ G1 V100 F99999 ;      try to move V at 99999 mm/min. will be limited to 200 mm/m
 
 Multi-axis support for Marlin firmware is developed by:
 
-    DerAndere [@DerAndere1] - Germany
+    DerAndere [@DerAndere1] - Germany - Marlin2ForPipetBot Maintainer [Donate](https://www.paypal.com/donate/?hosted_button_id=TNGG65GVA9UHE)
     Garbriel Beraldo [@GabrielBeraldo] - Brasil
     Olivier Briand [@hobiseven] - France
     Wolverine [@MohammadSDGHN] - Undisclosed 
