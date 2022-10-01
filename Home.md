@@ -120,7 +120,7 @@ Important options are:
 
 ### `ARTICULATED_ROBOT_ARM`
 
-Define `ARTICULATED_ROBOT_ARM` to enable feedrate interpretation mode suitable for articulated robots and for compatibility with other firmware ([grblHAL](https://github.com/grblHAL/core), RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). Leave `ARTICULATED_ROBOT_ARM` disabled for default behaviour (see section "G-code syntax"). 
+Define `ARTICULATED_ROBOT_ARM` to enable feedrate interpretation mode suitable for articulated robots and for compatibility with other firmware ([grblHAL](https://github.com/grblHAL/core), [RepRapFirmware](https://github.com/Duet3D/RepRapFirmware) and [Smoothie](https://github.com/Smoothieware)). Leave `ARTICULATED_ROBOT_ARM` disabled for default behaviour (see section "G-code syntax"). 
 Currently it is recommended to disable `AXIS*_ROTATES` for all axes and to disable `INCH_MODE_SUPPORT` for articulated robots.
 Host software to control a robot arm can be found at https://github.com/MarginallyClever/Robot-Overlord-App (Requires configuration of kinematic parameters in the host software or implementation of inverse kinematics in Marlin).
 
