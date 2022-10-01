@@ -8,7 +8,7 @@ Note: Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin
 
 Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently not supported. That would require implementation of a machine-specific kinematic model and commands like Haas G234, FANUC/Mazak G43.4, Beckhoff TRAFO or implementation of FANUC Rotational Tool Center Point Control (RTCP) type II (G43.5). If you have a machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.
 
-Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.0 with bug fixes (bugfix-2.1.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), whenever possible.
+Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.1 with bug fixes (bugfix-2.1.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), whenever possible.
 
 [Marlin2ForPipetBot](https://github.com/DerAndere1/Marlin/tree/Marlin2ForPipetBot) is a firmware for multi-axis 3D printers, CNC machines and lab robots (liquid handling robots, "pipetting robots"). 
 
