@@ -1,12 +1,12 @@
 # Marlin2ForPipetBot firmware
 
-Copyright 2018 - 2022 DerAndere
+Copyright 2018 - 2023 DerAndere
 
 ## Marlin2ForPipetBot firmware for multi-axis 3D printers, CNC machines and lab robots 
 
 Note: Multi-axis-Marlin firmware was merged into [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x) in two steps on 5th June 2021 and on 1st April 2022, so support for up to 9 non-extruder axes is part of [official MarlinFirmware/Marlin](https://marlinfw.org/). 
 
-Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently not supported. That would require implementation of a machine-specific kinematic model and commands like Haas G234, FANUC/Mazak G43.4, Beckhoff TRAFO or implementation of FANUC Rotational Tool Center Point Control (RTCP) type II (G43.5). If you have a machine where additional axes contribute to tool positioning, you currently have to implement your own kinematic model.
+Thanks to the extra axes it is now possible to do indexed multi-axis machining and to drive additional tools (pumps, toolchangers or other) with Marlin. Continuous multi-axis machining with Tool Center Point Control (TCPC) is currently only supported by Marlin2ForPipetBot, not by upstream MarlinFirmware/Marlin.
 
 Code from [this repository (DerAndere1/Marlin)](https://github.com/DerAndere1/Marlin) may contain additional multi-axis feautures, but official Marlin will be more up to date in general and contain less bugs. Use [nightly builds of official MarlinFirmware/Marlin, Version "Marlin 2.1 with bug fixes (bugfix-2.1.x)"](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x), whenever possible.
 
@@ -345,11 +345,11 @@ The current Marlin dev team consists of:
 ```
 /**
  * Multi-axis-Marlin firmware
- * Copyright 2018 - 2022 DerAndere and other Multi-axis-Marlin authors
+ * Copyright 2018 - 2023 DerAndere and other Multi-axis-Marlin authors
  *
  * Based on:
  * Marlin 3D Printer Firmware
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2023 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
