@@ -19,7 +19,7 @@ Volunteers are standing by!
 
 __Not for production use. Use with caution!__
 
-The following information applies to [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x).
+The following information pertains to [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x).
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
 Marlin supports up to nine non-extruder axes plus extruders (XYZABCUVW+E).
