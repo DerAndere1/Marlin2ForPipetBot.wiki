@@ -1,5 +1,7 @@
 # Marlin for five axis CNC
 
+Copyright 2023 - 2024 DerAndere
+
 The Marlin2ForPipetBot branch adds support for true simultaneous 5 axis machining with rotational tool centerpoint control (TCPC) for multi axis CNC machines. It adds the G-code G43.4 which is a command to control the tool centerpoint (TCP) relative to the part during multi axis machining.
 To set up Marlin2ForPipetBot for a 5 axis CNC machine, follow these instructions.
 
