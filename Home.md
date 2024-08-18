@@ -236,44 +236,6 @@ The different branches in the git repository https://github.com/DerAndere1/Marli
 
 - Other branches: Deprecated legacy code. Use current [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) instead.
 
-## Supported Configuration options:
-
-Currently the configs by hobiseven, MarginallyClever, HendrikJan-5D and DerAndere are the only ones that were tested. Below is a list of features that were tested at some point and worked individually (although not in all combinations):
-
-- *_DRIVER_TYPE A4988
-- *_DRIVER_TYPE DRV8825
-- *_DRIVER_TYPE TMC5160
-- *_DRIVER_TYPE TMC2226
-- *_DRIVER_TYPE TMC2209
-- X_DRIVER_TYPE A4988
-- Y_DRIVER_TYPE A4988
-- Z_DRIVER_TYPE A4988
-- I_DRIVER_TYPE A4988
-- J_DRIVER_TYPE A4988
-- K_DRIVER_TYPE A4988
-- U_DRIVER_TYPE A4988
-- V_DRIVER_TYPE A4988
-- W_DRIVER_TYPE A4988
-- EXTRUDERS 0
-- EXTRUDERS 1
-- EXTRUDERS 2
-- DEBUG_LEVELING
-- DEBUG_PINS
-- [dogm display (possibly not all menus work flawlessly with axes I,J,K,U,V,W)]
-- One or two stepper drivers per axis (*_DUAL_STEPPER_DRIVERS)
-- [AUTO_BED_LEVELING_3POINT (bed leveling must be disabled while bed is not oriented horizontally or while tool is not oriented vertically)]
-- [AUTO_BED_LEVELING_LINEAR (bed leveling must be disabled while bed is not oriented horizontally or while tool is not oriented vertically)]
-
-
-Boards:
-- ANET_10
-- RAMPS_14_EFB
-- MKS Rumba32
-- ALFAWISE_U20 (?)
-- ALFAWISE_U30 (?)
-- Teensy 3.6
-- BTT GTR V1.0 with M5 V1.0 board
-
 
 ## Using Multi-axis-Marlin
 
