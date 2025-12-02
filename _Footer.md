@@ -1,4 +1,4 @@
-Marlin2ForPipetBot
+Multi-axis-Marlin
 
 Copyright 2018 - 2024 DerAndere
 
