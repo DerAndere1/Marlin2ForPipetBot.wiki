@@ -1,4 +1,4 @@
-Multi-axis-Marlin
+Multi-axis-Marlin firmware
 
 Copyright 2018 - 2024 DerAndere
 
