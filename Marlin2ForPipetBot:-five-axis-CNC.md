@@ -48,9 +48,9 @@ An asymmetic tilting rotating table has rotational joint offsets along two axes 
 ![PAX_XYZAC_TRT_ROTATIONAL_JOINT_OFFSET_YZ](https://github.com/DerAndere1/Marlin/assets/26200979/dcfb9f4c-2b51-489c-be9f-318ebb98f530)
 Figure 3: Rotational joint offsets of a CNC machine with five axes (XYZAC) with an asymmetric tilting rotating table. Note that the image shows the machine in a state where all axes are in neutral position (position 0 in machine coordinates) so that the tilting rotating table is oriented horizontally. The rotational joint y offset of this machine is dy = 44.87 and the rotational joint z offset is dz = 39.69. This image is licensed under the terms of the GNU General Public License, version 3.0 or later, or it is licensed under the terms of the [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-For the machine depicted in figure 3 with a rotational joint Y offset of dy = 44.87 and a rotational joint Z offset of dz = 39,69 mm, the follows settings are required in Configuration.h:
+For the machine depicted in figure 3 with a rotational joint Y offset of dy = 44.87 and a rotational joint Z offset of dz = 39.69 mm, the follows settings are required in Configuration.h:
 ```
 #define DEFAULT_ROTATIONAL_JOINT_OFFSET_X   0.00
 #define DEFAULT_ROTATIONAL_JOINT_OFFSET_Y  44.87
-#define DEFAULT_ROTATIONAL_JOINT_OFFSET_Z 39,69
+#define DEFAULT_ROTATIONAL_JOINT_OFFSET_Z 39.69
 ```
