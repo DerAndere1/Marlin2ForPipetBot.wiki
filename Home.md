@@ -22,12 +22,7 @@ __Not for production use. Use with caution!__
 The following information pertains to [upstream MarlinFirmware/Marlin bugfix-2.1.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.1.x).
 Documentation relevant to Marlin2ForPipetBot or other versions can be found in the README file of the respective branch in this repository. 
 
-Marlin supports up to nine non-extruder axes plus extruders (XYZABCUVW+E).
-
-Only a subset of the Marlin G-code dialect is supported with more than 3 non-extruder axes :
-
-- G0, G1, G2, G3, G28, G29 (only if secondary axes stay in neutral position), G90, G91, G92, T0, T1 
-- M17, M18, M43, M85, M92, M111, M114 (partially), M201, M202, M203, M206 (partially), M500, M501, M502, M503, M504
+Marlin supports up to nine non-extruder axes plus optional extruders (XYZABCUVW+E) plus up to 1 laser plus spindle tools (up to 127 tools in total)
 
 Default axis names are:
 
@@ -235,6 +230,9 @@ Deprecated since Marlin 2.1.0. See `X_DRIVER_TYPE`.
 ### `NUM_AXES`
 
 Deprecated since Marlin 2.1.0. See `X_DRIVER_TYPE`.
+
+### `TOOLS`
+The number of tools, including (in that order): hotends, extruders without hotends, up to 1 LASER, spindle tools (up to 127 tools in total. In addition to this setting, it is recommended to define HOTENDS and EXTRUDERS explicitly.
 
 ## Building Multi-axis-Marlin firmware
 
