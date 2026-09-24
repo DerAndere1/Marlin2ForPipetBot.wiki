@@ -192,6 +192,24 @@ I (AXIS4), J (AXIS5), K (AXIS6), U (AXIS7), V (AXIS8), W (AXIS9).
 
 Allowed values: ['A', 'B', 'C', 'U', 'V', 'W'] 
 
+### MANUAL_SWITCHING_TOOLHEAD
+
+Support for manual swapping of toolheads, such as the Wham Bam MUTANT. Toolheads are manually docked/locked and all hotends use the same heater/sensor pins when switched. With ADVANCED_PAUSE_FEATURE enabled, the machine pauses and after the new tool is installed, the user can continue via the display or by sending command M108.
+
+Tool type ordering matters:
+
+1. Hotends (Set TEMP_SENSOR_n)
+2. Non-Hotend Extruder (no TEMP_SENSOR)
+3. Laser (Requires LASER_FEATURE)
+4. Spindle tools (Requires SPINDLE_FEATURE)
+
+You may also desire to enable/check the following:
+
+- TOOLS
+- HOTEND_OFFSET_[XYZ]
+- EXTRUDERS
+- Tool Change settings in Configuration_adv.h
+
 
 ### `EVENT_GCODE_TOOLCHANGE_TO`
 
